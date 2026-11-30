@@ -21,7 +21,6 @@ message HfunUser {
   TraderBadge trader_badge = 5;
   // Positions start at 1. Zero means unranked.
   // Mobile shows podium decoration for positions 1 through 3.
-  // CurrentUser returns zero until global ranking is available.
   uint32 global_leaderboard_position = 6;
 }
 

@@ -7,6 +7,8 @@ import "hypurr/ios/user.proto";
 
 service FeedService {
   rpc Feed(FeedRequest) returns (FeedResponse);
+  rpc SuggestedTraders(SuggestedTradersRequest) returns (SuggestedTradersResponse);
+  rpc DismissSuggestedTrader(DismissSuggestedTraderRequest) returns (DismissSuggestedTraderResponse);
 }
 
 message FeedRequest {
@@ -45,3 +47,22 @@ message SuggestedTrader {
   Trader trader = 1;
   MutualFriendsSummary mutual_friends = 2;
 }
+
+message SuggestedTradersRequest {
+  // Empty means the first page. The server returns at most 20 traders.
+  string page_token = 1;
+}
+
+message SuggestedTradersResponse {
+  // Same ranking as the feed carousel, which shows the head of this list.
+  repeated SuggestedTrader traders = 1;
+  // Empty when the list is exhausted.
+  string next_page_token = 2;
+}
+
+message DismissSuggestedTraderRequest {
+  // A positive canonical HFUN user ID. The viewer's own ID returns INVALID_ARGUMENT.
+  int64 user_id = 1;
+}
+
+message DismissSuggestedTraderResponse {}

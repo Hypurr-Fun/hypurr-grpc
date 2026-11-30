@@ -92,6 +92,50 @@ export interface SuggestedTrader {
     mutualFriends?: MutualFriendsSummary;
 }
 /**
+ * @generated from protobuf message hypurr.ios.SuggestedTradersRequest
+ */
+export interface SuggestedTradersRequest {
+    /**
+     * Empty means the first page. The server returns at most 20 traders.
+     *
+     * @generated from protobuf field: string page_token = 1
+     */
+    pageToken: string;
+}
+/**
+ * @generated from protobuf message hypurr.ios.SuggestedTradersResponse
+ */
+export interface SuggestedTradersResponse {
+    /**
+     * Same ranking as the feed carousel, which shows the head of this list.
+     *
+     * @generated from protobuf field: repeated hypurr.ios.SuggestedTrader traders = 1
+     */
+    traders: SuggestedTrader[];
+    /**
+     * Empty when the list is exhausted.
+     *
+     * @generated from protobuf field: string next_page_token = 2
+     */
+    nextPageToken: string;
+}
+/**
+ * @generated from protobuf message hypurr.ios.DismissSuggestedTraderRequest
+ */
+export interface DismissSuggestedTraderRequest {
+    /**
+     * A positive canonical HFUN user ID. The viewer's own ID returns INVALID_ARGUMENT.
+     *
+     * @generated from protobuf field: int64 user_id = 1
+     */
+    userId: number;
+}
+/**
+ * @generated from protobuf message hypurr.ios.DismissSuggestedTraderResponse
+ */
+export interface DismissSuggestedTraderResponse {
+}
+/**
  * @generated from protobuf enum hypurr.ios.FeedScope
  */
 export enum FeedScope {
@@ -359,9 +403,198 @@ class SuggestedTrader$Type extends MessageType<SuggestedTrader> {
  * @generated MessageType for protobuf message hypurr.ios.SuggestedTrader
  */
 export const SuggestedTrader = new SuggestedTrader$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class SuggestedTradersRequest$Type extends MessageType<SuggestedTradersRequest> {
+    constructor() {
+        super("hypurr.ios.SuggestedTradersRequest", [
+            { no: 1, name: "page_token", kind: "scalar", T: 9 /*ScalarType.STRING*/ }
+        ]);
+    }
+    create(value?: PartialMessage<SuggestedTradersRequest>): SuggestedTradersRequest {
+        const message = globalThis.Object.create((this.messagePrototype!));
+        message.pageToken = "";
+        if (value !== undefined)
+            reflectionMergePartial<SuggestedTradersRequest>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: SuggestedTradersRequest): SuggestedTradersRequest {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* string page_token */ 1:
+                    message.pageToken = reader.string();
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: SuggestedTradersRequest, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* string page_token = 1; */
+        if (message.pageToken !== "")
+            writer.tag(1, WireType.LengthDelimited).string(message.pageToken);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message hypurr.ios.SuggestedTradersRequest
+ */
+export const SuggestedTradersRequest = new SuggestedTradersRequest$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class SuggestedTradersResponse$Type extends MessageType<SuggestedTradersResponse> {
+    constructor() {
+        super("hypurr.ios.SuggestedTradersResponse", [
+            { no: 1, name: "traders", kind: "message", repeat: 2 /*RepeatType.UNPACKED*/, T: () => SuggestedTrader },
+            { no: 2, name: "next_page_token", kind: "scalar", T: 9 /*ScalarType.STRING*/ }
+        ]);
+    }
+    create(value?: PartialMessage<SuggestedTradersResponse>): SuggestedTradersResponse {
+        const message = globalThis.Object.create((this.messagePrototype!));
+        message.traders = [];
+        message.nextPageToken = "";
+        if (value !== undefined)
+            reflectionMergePartial<SuggestedTradersResponse>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: SuggestedTradersResponse): SuggestedTradersResponse {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* repeated hypurr.ios.SuggestedTrader traders */ 1:
+                    message.traders.push(SuggestedTrader.internalBinaryRead(reader, reader.uint32(), options));
+                    break;
+                case /* string next_page_token */ 2:
+                    message.nextPageToken = reader.string();
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: SuggestedTradersResponse, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* repeated hypurr.ios.SuggestedTrader traders = 1; */
+        for (let i = 0; i < message.traders.length; i++)
+            SuggestedTrader.internalBinaryWrite(message.traders[i], writer.tag(1, WireType.LengthDelimited).fork(), options).join();
+        /* string next_page_token = 2; */
+        if (message.nextPageToken !== "")
+            writer.tag(2, WireType.LengthDelimited).string(message.nextPageToken);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message hypurr.ios.SuggestedTradersResponse
+ */
+export const SuggestedTradersResponse = new SuggestedTradersResponse$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class DismissSuggestedTraderRequest$Type extends MessageType<DismissSuggestedTraderRequest> {
+    constructor() {
+        super("hypurr.ios.DismissSuggestedTraderRequest", [
+            { no: 1, name: "user_id", kind: "scalar", T: 3 /*ScalarType.INT64*/, L: 2 /*LongType.NUMBER*/ }
+        ]);
+    }
+    create(value?: PartialMessage<DismissSuggestedTraderRequest>): DismissSuggestedTraderRequest {
+        const message = globalThis.Object.create((this.messagePrototype!));
+        message.userId = 0;
+        if (value !== undefined)
+            reflectionMergePartial<DismissSuggestedTraderRequest>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: DismissSuggestedTraderRequest): DismissSuggestedTraderRequest {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* int64 user_id */ 1:
+                    message.userId = reader.int64().toNumber();
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: DismissSuggestedTraderRequest, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* int64 user_id = 1; */
+        if (message.userId !== 0)
+            writer.tag(1, WireType.Varint).int64(message.userId);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message hypurr.ios.DismissSuggestedTraderRequest
+ */
+export const DismissSuggestedTraderRequest = new DismissSuggestedTraderRequest$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class DismissSuggestedTraderResponse$Type extends MessageType<DismissSuggestedTraderResponse> {
+    constructor() {
+        super("hypurr.ios.DismissSuggestedTraderResponse", []);
+    }
+    create(value?: PartialMessage<DismissSuggestedTraderResponse>): DismissSuggestedTraderResponse {
+        const message = globalThis.Object.create((this.messagePrototype!));
+        if (value !== undefined)
+            reflectionMergePartial<DismissSuggestedTraderResponse>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: DismissSuggestedTraderResponse): DismissSuggestedTraderResponse {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: DismissSuggestedTraderResponse, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message hypurr.ios.DismissSuggestedTraderResponse
+ */
+export const DismissSuggestedTraderResponse = new DismissSuggestedTraderResponse$Type();
 /**
  * @generated ServiceType for protobuf service hypurr.ios.FeedService
  */
 export const FeedService = new ServiceType("hypurr.ios.FeedService", [
-    { name: "Feed", options: {}, I: FeedRequest, O: FeedResponse }
+    { name: "Feed", options: {}, I: FeedRequest, O: FeedResponse },
+    { name: "SuggestedTraders", options: {}, I: SuggestedTradersRequest, O: SuggestedTradersResponse },
+    { name: "DismissSuggestedTrader", options: {}, I: DismissSuggestedTraderRequest, O: DismissSuggestedTraderResponse }
 ]);

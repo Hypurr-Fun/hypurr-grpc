@@ -39,12 +39,34 @@ class FeedServiceStub:
                 request_serializer=hypurr_dot_ios_dot_feed__pb2.FeedRequest.SerializeToString,
                 response_deserializer=hypurr_dot_ios_dot_feed__pb2.FeedResponse.FromString,
                 _registered_method=True)
+        self.SuggestedTraders = channel.unary_unary(
+                '/hypurr.ios.FeedService/SuggestedTraders',
+                request_serializer=hypurr_dot_ios_dot_feed__pb2.SuggestedTradersRequest.SerializeToString,
+                response_deserializer=hypurr_dot_ios_dot_feed__pb2.SuggestedTradersResponse.FromString,
+                _registered_method=True)
+        self.DismissSuggestedTrader = channel.unary_unary(
+                '/hypurr.ios.FeedService/DismissSuggestedTrader',
+                request_serializer=hypurr_dot_ios_dot_feed__pb2.DismissSuggestedTraderRequest.SerializeToString,
+                response_deserializer=hypurr_dot_ios_dot_feed__pb2.DismissSuggestedTraderResponse.FromString,
+                _registered_method=True)
 
 
 class FeedServiceServicer:
     """Missing associated documentation comment in .proto file."""
 
     def Feed(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SuggestedTraders(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def DismissSuggestedTrader(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -57,6 +79,16 @@ def add_FeedServiceServicer_to_server(servicer, server):
                     servicer.Feed,
                     request_deserializer=hypurr_dot_ios_dot_feed__pb2.FeedRequest.FromString,
                     response_serializer=hypurr_dot_ios_dot_feed__pb2.FeedResponse.SerializeToString,
+            ),
+            'SuggestedTraders': grpc.unary_unary_rpc_method_handler(
+                    servicer.SuggestedTraders,
+                    request_deserializer=hypurr_dot_ios_dot_feed__pb2.SuggestedTradersRequest.FromString,
+                    response_serializer=hypurr_dot_ios_dot_feed__pb2.SuggestedTradersResponse.SerializeToString,
+            ),
+            'DismissSuggestedTrader': grpc.unary_unary_rpc_method_handler(
+                    servicer.DismissSuggestedTrader,
+                    request_deserializer=hypurr_dot_ios_dot_feed__pb2.DismissSuggestedTraderRequest.FromString,
+                    response_serializer=hypurr_dot_ios_dot_feed__pb2.DismissSuggestedTraderResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -86,6 +118,60 @@ class FeedService:
             '/hypurr.ios.FeedService/Feed',
             hypurr_dot_ios_dot_feed__pb2.FeedRequest.SerializeToString,
             hypurr_dot_ios_dot_feed__pb2.FeedResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SuggestedTraders(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/hypurr.ios.FeedService/SuggestedTraders',
+            hypurr_dot_ios_dot_feed__pb2.SuggestedTradersRequest.SerializeToString,
+            hypurr_dot_ios_dot_feed__pb2.SuggestedTradersResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def DismissSuggestedTrader(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/hypurr.ios.FeedService/DismissSuggestedTrader',
+            hypurr_dot_ios_dot_feed__pb2.DismissSuggestedTraderRequest.SerializeToString,
+            hypurr_dot_ios_dot_feed__pb2.DismissSuggestedTraderResponse.FromString,
             options,
             channel_credentials,
             insecure,

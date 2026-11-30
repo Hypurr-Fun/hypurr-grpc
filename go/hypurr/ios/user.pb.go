@@ -131,7 +131,6 @@ type HfunUser struct {
 	TraderBadge TraderBadge `protobuf:"varint,5,opt,name=trader_badge,json=traderBadge,proto3,enum=hypurr.ios.TraderBadge" json:"trader_badge,omitempty"`
 	// Positions start at 1. Zero means unranked.
 	// Mobile shows podium decoration for positions 1 through 3.
-	// CurrentUser returns zero until global ranking is available.
 	GlobalLeaderboardPosition uint32 `protobuf:"varint,6,opt,name=global_leaderboard_position,json=globalLeaderboardPosition,proto3" json:"global_leaderboard_position,omitempty"`
 }
 

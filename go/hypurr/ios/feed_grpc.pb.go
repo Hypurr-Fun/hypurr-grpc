@@ -19,7 +19,9 @@ import (
 const _ = grpc.SupportPackageIsVersion8
 
 const (
-	FeedService_Feed_FullMethodName = "/hypurr.ios.FeedService/Feed"
+	FeedService_Feed_FullMethodName                   = "/hypurr.ios.FeedService/Feed"
+	FeedService_SuggestedTraders_FullMethodName       = "/hypurr.ios.FeedService/SuggestedTraders"
+	FeedService_DismissSuggestedTrader_FullMethodName = "/hypurr.ios.FeedService/DismissSuggestedTrader"
 )
 
 // FeedServiceClient is the client API for FeedService service.
@@ -27,6 +29,8 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type FeedServiceClient interface {
 	Feed(ctx context.Context, in *FeedRequest, opts ...grpc.CallOption) (*FeedResponse, error)
+	SuggestedTraders(ctx context.Context, in *SuggestedTradersRequest, opts ...grpc.CallOption) (*SuggestedTradersResponse, error)
+	DismissSuggestedTrader(ctx context.Context, in *DismissSuggestedTraderRequest, opts ...grpc.CallOption) (*DismissSuggestedTraderResponse, error)
 }
 
 type feedServiceClient struct {
@@ -47,11 +51,33 @@ func (c *feedServiceClient) Feed(ctx context.Context, in *FeedRequest, opts ...g
 	return out, nil
 }
 
+func (c *feedServiceClient) SuggestedTraders(ctx context.Context, in *SuggestedTradersRequest, opts ...grpc.CallOption) (*SuggestedTradersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SuggestedTradersResponse)
+	err := c.cc.Invoke(ctx, FeedService_SuggestedTraders_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *feedServiceClient) DismissSuggestedTrader(ctx context.Context, in *DismissSuggestedTraderRequest, opts ...grpc.CallOption) (*DismissSuggestedTraderResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DismissSuggestedTraderResponse)
+	err := c.cc.Invoke(ctx, FeedService_DismissSuggestedTrader_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // FeedServiceServer is the server API for FeedService service.
 // All implementations must embed UnimplementedFeedServiceServer
 // for forward compatibility
 type FeedServiceServer interface {
 	Feed(context.Context, *FeedRequest) (*FeedResponse, error)
+	SuggestedTraders(context.Context, *SuggestedTradersRequest) (*SuggestedTradersResponse, error)
+	DismissSuggestedTrader(context.Context, *DismissSuggestedTraderRequest) (*DismissSuggestedTraderResponse, error)
 	mustEmbedUnimplementedFeedServiceServer()
 }
 
@@ -61,6 +87,12 @@ type UnimplementedFeedServiceServer struct {
 
 func (UnimplementedFeedServiceServer) Feed(context.Context, *FeedRequest) (*FeedResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Feed not implemented")
+}
+func (UnimplementedFeedServiceServer) SuggestedTraders(context.Context, *SuggestedTradersRequest) (*SuggestedTradersResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SuggestedTraders not implemented")
+}
+func (UnimplementedFeedServiceServer) DismissSuggestedTrader(context.Context, *DismissSuggestedTraderRequest) (*DismissSuggestedTraderResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DismissSuggestedTrader not implemented")
 }
 func (UnimplementedFeedServiceServer) mustEmbedUnimplementedFeedServiceServer() {}
 
@@ -93,6 +125,42 @@ func _FeedService_Feed_Handler(srv interface{}, ctx context.Context, dec func(in
 	return interceptor(ctx, in, info, handler)
 }
 
+func _FeedService_SuggestedTraders_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SuggestedTradersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FeedServiceServer).SuggestedTraders(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FeedService_SuggestedTraders_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FeedServiceServer).SuggestedTraders(ctx, req.(*SuggestedTradersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FeedService_DismissSuggestedTrader_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DismissSuggestedTraderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FeedServiceServer).DismissSuggestedTrader(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FeedService_DismissSuggestedTrader_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FeedServiceServer).DismissSuggestedTrader(ctx, req.(*DismissSuggestedTraderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // FeedService_ServiceDesc is the grpc.ServiceDesc for FeedService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -103,6 +171,14 @@ var FeedService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Feed",
 			Handler:    _FeedService_Feed_Handler,
+		},
+		{
+			MethodName: "SuggestedTraders",
+			Handler:    _FeedService_SuggestedTraders_Handler,
+		},
+		{
+			MethodName: "DismissSuggestedTrader",
+			Handler:    _FeedService_DismissSuggestedTrader_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

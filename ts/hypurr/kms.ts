@@ -78,8 +78,6 @@ export interface KmsLoginOrRegisterResponse {
      */
     handoff?: KmsAccountHandoff;
     /**
-     * As on KmsAccountRefreshSessionResponse.
-     *
      * @generated from protobuf field: bytes bot_tokens_sealed = 3
      */
     botTokensSealed: Uint8Array;

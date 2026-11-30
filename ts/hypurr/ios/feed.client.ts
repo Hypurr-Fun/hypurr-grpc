@@ -4,6 +4,10 @@
 import type { RpcTransport } from "@protobuf-ts/runtime-rpc";
 import type { ServiceInfo } from "@protobuf-ts/runtime-rpc";
 import { FeedService } from "./feed";
+import type { DismissSuggestedTraderResponse } from "./feed";
+import type { DismissSuggestedTraderRequest } from "./feed";
+import type { SuggestedTradersResponse } from "./feed";
+import type { SuggestedTradersRequest } from "./feed";
 import { stackIntercept } from "@protobuf-ts/runtime-rpc";
 import type { FeedResponse } from "./feed";
 import type { FeedRequest } from "./feed";
@@ -17,6 +21,14 @@ export interface IFeedServiceClient {
      * @generated from protobuf rpc: Feed
      */
     feed(input: FeedRequest, options?: RpcOptions): UnaryCall<FeedRequest, FeedResponse>;
+    /**
+     * @generated from protobuf rpc: SuggestedTraders
+     */
+    suggestedTraders(input: SuggestedTradersRequest, options?: RpcOptions): UnaryCall<SuggestedTradersRequest, SuggestedTradersResponse>;
+    /**
+     * @generated from protobuf rpc: DismissSuggestedTrader
+     */
+    dismissSuggestedTrader(input: DismissSuggestedTraderRequest, options?: RpcOptions): UnaryCall<DismissSuggestedTraderRequest, DismissSuggestedTraderResponse>;
 }
 /**
  * @generated from protobuf service hypurr.ios.FeedService
@@ -33,5 +45,19 @@ export class FeedServiceClient implements IFeedServiceClient, ServiceInfo {
     feed(input: FeedRequest, options?: RpcOptions): UnaryCall<FeedRequest, FeedResponse> {
         const method = this.methods[0], opt = this._transport.mergeOptions(options);
         return stackIntercept<FeedRequest, FeedResponse>("unary", this._transport, method, opt, input);
+    }
+    /**
+     * @generated from protobuf rpc: SuggestedTraders
+     */
+    suggestedTraders(input: SuggestedTradersRequest, options?: RpcOptions): UnaryCall<SuggestedTradersRequest, SuggestedTradersResponse> {
+        const method = this.methods[1], opt = this._transport.mergeOptions(options);
+        return stackIntercept<SuggestedTradersRequest, SuggestedTradersResponse>("unary", this._transport, method, opt, input);
+    }
+    /**
+     * @generated from protobuf rpc: DismissSuggestedTrader
+     */
+    dismissSuggestedTrader(input: DismissSuggestedTraderRequest, options?: RpcOptions): UnaryCall<DismissSuggestedTraderRequest, DismissSuggestedTraderResponse> {
+        const method = this.methods[2], opt = this._transport.mergeOptions(options);
+        return stackIntercept<DismissSuggestedTraderRequest, DismissSuggestedTraderResponse>("unary", this._transport, method, opt, input);
     }
 }

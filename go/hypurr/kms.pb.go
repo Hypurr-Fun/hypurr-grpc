@@ -320,9 +320,8 @@ type KmsLoginOrRegisterResponse struct {
 
 	Attestation []byte `protobuf:"bytes,1,opt,name=attestation,proto3" json:"attestation,omitempty"`
 	// Migrated legacy bot users only, absent otherwise.
-	Handoff *KmsAccountHandoff `protobuf:"bytes,2,opt,name=handoff,proto3" json:"handoff,omitempty"`
-	// As on KmsAccountRefreshSessionResponse.
-	BotTokensSealed []byte `protobuf:"bytes,3,opt,name=bot_tokens_sealed,json=botTokensSealed,proto3" json:"bot_tokens_sealed,omitempty"`
+	Handoff         *KmsAccountHandoff `protobuf:"bytes,2,opt,name=handoff,proto3" json:"handoff,omitempty"`
+	BotTokensSealed []byte             `protobuf:"bytes,3,opt,name=bot_tokens_sealed,json=botTokensSealed,proto3" json:"bot_tokens_sealed,omitempty"`
 }
 
 func (x *KmsLoginOrRegisterResponse) Reset() {

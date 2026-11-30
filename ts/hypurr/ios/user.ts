@@ -49,7 +49,6 @@ export interface HfunUser {
     /**
      * Positions start at 1. Zero means unranked.
      * Mobile shows podium decoration for positions 1 through 3.
-     * CurrentUser returns zero until global ranking is available.
      *
      * @generated from protobuf field: uint32 global_leaderboard_position = 6
      */
