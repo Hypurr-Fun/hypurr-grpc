@@ -1,0 +1,45 @@
+syntax = "proto3";
+package hypurr.ios;
+option go_package = "gitlab.com/hypurr/hypurr-grpc/go/hypurr/ios;ios";
+
+// Requires settings:write.
+service ReportService {
+  rpc ReportContent(ReportContentRequest) returns (ReportContentResponse);
+  // Idempotent. Only the reporter can withdraw a report.
+  rpc WithdrawContentReport(WithdrawContentReportRequest) returns (WithdrawContentReportResponse);
+}
+
+message ReportContentRequest {
+  // Exactly one target must be present.
+  oneof target {
+    // FeedItem.item_id of a prediction or funs item.
+    string item_id = 1;
+    // Comments do not exist yet. A comment target returns NOT_FOUND.
+    string comment_id = 2;
+  }
+  // Exactly one reason must be present.
+  oneof reason {
+    ContentReportReason predefined = 3;
+    // The text of the custom report: required plain text, at most 500 characters.
+    string something_else = 4;
+  }
+}
+
+enum ContentReportReason {
+  CONTENT_REPORT_REASON_UNSPECIFIED = 0;
+  CONTENT_REPORT_REASON_SPAM = 1;
+  CONTENT_REPORT_REASON_MISLEADING_TRADE = 2; // Posts only. INVALID_ARGUMENT for a comment.
+  CONTENT_REPORT_REASON_HARASSMENT = 3;
+  CONTENT_REPORT_REASON_IMPERSONATION = 4;
+}
+
+message ReportContentResponse {
+  // A UUID. WithdrawContentReport takes it.
+  string report_id = 1;
+}
+
+message WithdrawContentReportRequest {
+  string report_id = 1;
+}
+
+message WithdrawContentReportResponse {}
