@@ -9,6 +9,8 @@ service FeedService {
   rpc Feed(FeedRequest) returns (FeedResponse);
   rpc SuggestedTraders(SuggestedTradersRequest) returns (SuggestedTradersResponse);
   rpc DismissSuggestedTrader(DismissSuggestedTraderRequest) returns (DismissSuggestedTraderResponse);
+  rpc LikeFeedItem(LikeFeedItemRequest) returns (FeedEngagementResponse);
+  rpc UnlikeFeedItem(UnlikeFeedItemRequest) returns (FeedEngagementResponse);
 }
 
 message FeedRequest {
@@ -66,3 +68,18 @@ message DismissSuggestedTraderRequest {
 }
 
 message DismissSuggestedTraderResponse {}
+
+message LikeFeedItemRequest {
+  // FeedItem.item_id of a prediction or funs item.
+  string item_id = 1;
+}
+
+message UnlikeFeedItemRequest {
+  // FeedItem.item_id of a prediction or funs item.
+  string item_id = 1;
+}
+
+message FeedEngagementResponse {
+  string item_id = 1;
+  FeedEngagement engagement = 2;
+}

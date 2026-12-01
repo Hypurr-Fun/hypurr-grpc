@@ -11,6 +11,7 @@ import { WireType } from "@protobuf-ts/runtime";
 import type { PartialMessage } from "@protobuf-ts/runtime";
 import { reflectionMergePartial } from "@protobuf-ts/runtime";
 import { MessageType } from "@protobuf-ts/runtime";
+import { FeedEngagement } from "./feed_item";
 import { MutualFriendsSummary } from "./user";
 import { Trader } from "./user";
 import { FeedItem } from "./feed_item";
@@ -134,6 +135,41 @@ export interface DismissSuggestedTraderRequest {
  * @generated from protobuf message hypurr.ios.DismissSuggestedTraderResponse
  */
 export interface DismissSuggestedTraderResponse {
+}
+/**
+ * @generated from protobuf message hypurr.ios.LikeFeedItemRequest
+ */
+export interface LikeFeedItemRequest {
+    /**
+     * FeedItem.item_id of a prediction or funs item.
+     *
+     * @generated from protobuf field: string item_id = 1
+     */
+    itemId: string;
+}
+/**
+ * @generated from protobuf message hypurr.ios.UnlikeFeedItemRequest
+ */
+export interface UnlikeFeedItemRequest {
+    /**
+     * FeedItem.item_id of a prediction or funs item.
+     *
+     * @generated from protobuf field: string item_id = 1
+     */
+    itemId: string;
+}
+/**
+ * @generated from protobuf message hypurr.ios.FeedEngagementResponse
+ */
+export interface FeedEngagementResponse {
+    /**
+     * @generated from protobuf field: string item_id = 1
+     */
+    itemId: string;
+    /**
+     * @generated from protobuf field: hypurr.ios.FeedEngagement engagement = 2
+     */
+    engagement?: FeedEngagement;
 }
 /**
  * @generated from protobuf enum hypurr.ios.FeedScope
@@ -590,11 +626,161 @@ class DismissSuggestedTraderResponse$Type extends MessageType<DismissSuggestedTr
  * @generated MessageType for protobuf message hypurr.ios.DismissSuggestedTraderResponse
  */
 export const DismissSuggestedTraderResponse = new DismissSuggestedTraderResponse$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class LikeFeedItemRequest$Type extends MessageType<LikeFeedItemRequest> {
+    constructor() {
+        super("hypurr.ios.LikeFeedItemRequest", [
+            { no: 1, name: "item_id", kind: "scalar", T: 9 /*ScalarType.STRING*/ }
+        ]);
+    }
+    create(value?: PartialMessage<LikeFeedItemRequest>): LikeFeedItemRequest {
+        const message = globalThis.Object.create((this.messagePrototype!));
+        message.itemId = "";
+        if (value !== undefined)
+            reflectionMergePartial<LikeFeedItemRequest>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: LikeFeedItemRequest): LikeFeedItemRequest {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* string item_id */ 1:
+                    message.itemId = reader.string();
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: LikeFeedItemRequest, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* string item_id = 1; */
+        if (message.itemId !== "")
+            writer.tag(1, WireType.LengthDelimited).string(message.itemId);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message hypurr.ios.LikeFeedItemRequest
+ */
+export const LikeFeedItemRequest = new LikeFeedItemRequest$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class UnlikeFeedItemRequest$Type extends MessageType<UnlikeFeedItemRequest> {
+    constructor() {
+        super("hypurr.ios.UnlikeFeedItemRequest", [
+            { no: 1, name: "item_id", kind: "scalar", T: 9 /*ScalarType.STRING*/ }
+        ]);
+    }
+    create(value?: PartialMessage<UnlikeFeedItemRequest>): UnlikeFeedItemRequest {
+        const message = globalThis.Object.create((this.messagePrototype!));
+        message.itemId = "";
+        if (value !== undefined)
+            reflectionMergePartial<UnlikeFeedItemRequest>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: UnlikeFeedItemRequest): UnlikeFeedItemRequest {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* string item_id */ 1:
+                    message.itemId = reader.string();
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: UnlikeFeedItemRequest, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* string item_id = 1; */
+        if (message.itemId !== "")
+            writer.tag(1, WireType.LengthDelimited).string(message.itemId);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message hypurr.ios.UnlikeFeedItemRequest
+ */
+export const UnlikeFeedItemRequest = new UnlikeFeedItemRequest$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class FeedEngagementResponse$Type extends MessageType<FeedEngagementResponse> {
+    constructor() {
+        super("hypurr.ios.FeedEngagementResponse", [
+            { no: 1, name: "item_id", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
+            { no: 2, name: "engagement", kind: "message", T: () => FeedEngagement }
+        ]);
+    }
+    create(value?: PartialMessage<FeedEngagementResponse>): FeedEngagementResponse {
+        const message = globalThis.Object.create((this.messagePrototype!));
+        message.itemId = "";
+        if (value !== undefined)
+            reflectionMergePartial<FeedEngagementResponse>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: FeedEngagementResponse): FeedEngagementResponse {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* string item_id */ 1:
+                    message.itemId = reader.string();
+                    break;
+                case /* hypurr.ios.FeedEngagement engagement */ 2:
+                    message.engagement = FeedEngagement.internalBinaryRead(reader, reader.uint32(), options, message.engagement);
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: FeedEngagementResponse, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* string item_id = 1; */
+        if (message.itemId !== "")
+            writer.tag(1, WireType.LengthDelimited).string(message.itemId);
+        /* hypurr.ios.FeedEngagement engagement = 2; */
+        if (message.engagement)
+            FeedEngagement.internalBinaryWrite(message.engagement, writer.tag(2, WireType.LengthDelimited).fork(), options).join();
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message hypurr.ios.FeedEngagementResponse
+ */
+export const FeedEngagementResponse = new FeedEngagementResponse$Type();
 /**
  * @generated ServiceType for protobuf service hypurr.ios.FeedService
  */
 export const FeedService = new ServiceType("hypurr.ios.FeedService", [
     { name: "Feed", options: {}, I: FeedRequest, O: FeedResponse },
     { name: "SuggestedTraders", options: {}, I: SuggestedTradersRequest, O: SuggestedTradersResponse },
-    { name: "DismissSuggestedTrader", options: {}, I: DismissSuggestedTraderRequest, O: DismissSuggestedTraderResponse }
+    { name: "DismissSuggestedTrader", options: {}, I: DismissSuggestedTraderRequest, O: DismissSuggestedTraderResponse },
+    { name: "LikeFeedItem", options: {}, I: LikeFeedItemRequest, O: FeedEngagementResponse },
+    { name: "UnlikeFeedItem", options: {}, I: UnlikeFeedItemRequest, O: FeedEngagementResponse }
 ]);

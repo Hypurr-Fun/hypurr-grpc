@@ -49,6 +49,16 @@ class FeedServiceStub:
                 request_serializer=hypurr_dot_ios_dot_feed__pb2.DismissSuggestedTraderRequest.SerializeToString,
                 response_deserializer=hypurr_dot_ios_dot_feed__pb2.DismissSuggestedTraderResponse.FromString,
                 _registered_method=True)
+        self.LikeFeedItem = channel.unary_unary(
+                '/hypurr.ios.FeedService/LikeFeedItem',
+                request_serializer=hypurr_dot_ios_dot_feed__pb2.LikeFeedItemRequest.SerializeToString,
+                response_deserializer=hypurr_dot_ios_dot_feed__pb2.FeedEngagementResponse.FromString,
+                _registered_method=True)
+        self.UnlikeFeedItem = channel.unary_unary(
+                '/hypurr.ios.FeedService/UnlikeFeedItem',
+                request_serializer=hypurr_dot_ios_dot_feed__pb2.UnlikeFeedItemRequest.SerializeToString,
+                response_deserializer=hypurr_dot_ios_dot_feed__pb2.FeedEngagementResponse.FromString,
+                _registered_method=True)
 
 
 class FeedServiceServicer:
@@ -72,6 +82,18 @@ class FeedServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def LikeFeedItem(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def UnlikeFeedItem(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_FeedServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -89,6 +111,16 @@ def add_FeedServiceServicer_to_server(servicer, server):
                     servicer.DismissSuggestedTrader,
                     request_deserializer=hypurr_dot_ios_dot_feed__pb2.DismissSuggestedTraderRequest.FromString,
                     response_serializer=hypurr_dot_ios_dot_feed__pb2.DismissSuggestedTraderResponse.SerializeToString,
+            ),
+            'LikeFeedItem': grpc.unary_unary_rpc_method_handler(
+                    servicer.LikeFeedItem,
+                    request_deserializer=hypurr_dot_ios_dot_feed__pb2.LikeFeedItemRequest.FromString,
+                    response_serializer=hypurr_dot_ios_dot_feed__pb2.FeedEngagementResponse.SerializeToString,
+            ),
+            'UnlikeFeedItem': grpc.unary_unary_rpc_method_handler(
+                    servicer.UnlikeFeedItem,
+                    request_deserializer=hypurr_dot_ios_dot_feed__pb2.UnlikeFeedItemRequest.FromString,
+                    response_serializer=hypurr_dot_ios_dot_feed__pb2.FeedEngagementResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -172,6 +204,60 @@ class FeedService:
             '/hypurr.ios.FeedService/DismissSuggestedTrader',
             hypurr_dot_ios_dot_feed__pb2.DismissSuggestedTraderRequest.SerializeToString,
             hypurr_dot_ios_dot_feed__pb2.DismissSuggestedTraderResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def LikeFeedItem(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/hypurr.ios.FeedService/LikeFeedItem',
+            hypurr_dot_ios_dot_feed__pb2.LikeFeedItemRequest.SerializeToString,
+            hypurr_dot_ios_dot_feed__pb2.FeedEngagementResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def UnlikeFeedItem(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/hypurr.ios.FeedService/UnlikeFeedItem',
+            hypurr_dot_ios_dot_feed__pb2.UnlikeFeedItemRequest.SerializeToString,
+            hypurr_dot_ios_dot_feed__pb2.FeedEngagementResponse.FromString,
             options,
             channel_credentials,
             insecure,

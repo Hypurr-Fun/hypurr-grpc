@@ -22,6 +22,8 @@ const (
 	FeedService_Feed_FullMethodName                   = "/hypurr.ios.FeedService/Feed"
 	FeedService_SuggestedTraders_FullMethodName       = "/hypurr.ios.FeedService/SuggestedTraders"
 	FeedService_DismissSuggestedTrader_FullMethodName = "/hypurr.ios.FeedService/DismissSuggestedTrader"
+	FeedService_LikeFeedItem_FullMethodName           = "/hypurr.ios.FeedService/LikeFeedItem"
+	FeedService_UnlikeFeedItem_FullMethodName         = "/hypurr.ios.FeedService/UnlikeFeedItem"
 )
 
 // FeedServiceClient is the client API for FeedService service.
@@ -31,6 +33,8 @@ type FeedServiceClient interface {
 	Feed(ctx context.Context, in *FeedRequest, opts ...grpc.CallOption) (*FeedResponse, error)
 	SuggestedTraders(ctx context.Context, in *SuggestedTradersRequest, opts ...grpc.CallOption) (*SuggestedTradersResponse, error)
 	DismissSuggestedTrader(ctx context.Context, in *DismissSuggestedTraderRequest, opts ...grpc.CallOption) (*DismissSuggestedTraderResponse, error)
+	LikeFeedItem(ctx context.Context, in *LikeFeedItemRequest, opts ...grpc.CallOption) (*FeedEngagementResponse, error)
+	UnlikeFeedItem(ctx context.Context, in *UnlikeFeedItemRequest, opts ...grpc.CallOption) (*FeedEngagementResponse, error)
 }
 
 type feedServiceClient struct {
@@ -71,6 +75,26 @@ func (c *feedServiceClient) DismissSuggestedTrader(ctx context.Context, in *Dism
 	return out, nil
 }
 
+func (c *feedServiceClient) LikeFeedItem(ctx context.Context, in *LikeFeedItemRequest, opts ...grpc.CallOption) (*FeedEngagementResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FeedEngagementResponse)
+	err := c.cc.Invoke(ctx, FeedService_LikeFeedItem_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *feedServiceClient) UnlikeFeedItem(ctx context.Context, in *UnlikeFeedItemRequest, opts ...grpc.CallOption) (*FeedEngagementResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FeedEngagementResponse)
+	err := c.cc.Invoke(ctx, FeedService_UnlikeFeedItem_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // FeedServiceServer is the server API for FeedService service.
 // All implementations must embed UnimplementedFeedServiceServer
 // for forward compatibility
@@ -78,6 +102,8 @@ type FeedServiceServer interface {
 	Feed(context.Context, *FeedRequest) (*FeedResponse, error)
 	SuggestedTraders(context.Context, *SuggestedTradersRequest) (*SuggestedTradersResponse, error)
 	DismissSuggestedTrader(context.Context, *DismissSuggestedTraderRequest) (*DismissSuggestedTraderResponse, error)
+	LikeFeedItem(context.Context, *LikeFeedItemRequest) (*FeedEngagementResponse, error)
+	UnlikeFeedItem(context.Context, *UnlikeFeedItemRequest) (*FeedEngagementResponse, error)
 	mustEmbedUnimplementedFeedServiceServer()
 }
 
@@ -93,6 +119,12 @@ func (UnimplementedFeedServiceServer) SuggestedTraders(context.Context, *Suggest
 }
 func (UnimplementedFeedServiceServer) DismissSuggestedTrader(context.Context, *DismissSuggestedTraderRequest) (*DismissSuggestedTraderResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DismissSuggestedTrader not implemented")
+}
+func (UnimplementedFeedServiceServer) LikeFeedItem(context.Context, *LikeFeedItemRequest) (*FeedEngagementResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method LikeFeedItem not implemented")
+}
+func (UnimplementedFeedServiceServer) UnlikeFeedItem(context.Context, *UnlikeFeedItemRequest) (*FeedEngagementResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UnlikeFeedItem not implemented")
 }
 func (UnimplementedFeedServiceServer) mustEmbedUnimplementedFeedServiceServer() {}
 
@@ -161,6 +193,42 @@ func _FeedService_DismissSuggestedTrader_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _FeedService_LikeFeedItem_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LikeFeedItemRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FeedServiceServer).LikeFeedItem(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FeedService_LikeFeedItem_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FeedServiceServer).LikeFeedItem(ctx, req.(*LikeFeedItemRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FeedService_UnlikeFeedItem_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UnlikeFeedItemRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FeedServiceServer).UnlikeFeedItem(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FeedService_UnlikeFeedItem_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FeedServiceServer).UnlikeFeedItem(ctx, req.(*UnlikeFeedItemRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // FeedService_ServiceDesc is the grpc.ServiceDesc for FeedService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -179,6 +247,14 @@ var FeedService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DismissSuggestedTrader",
 			Handler:    _FeedService_DismissSuggestedTrader_Handler,
+		},
+		{
+			MethodName: "LikeFeedItem",
+			Handler:    _FeedService_LikeFeedItem_Handler,
+		},
+		{
+			MethodName: "UnlikeFeedItem",
+			Handler:    _FeedService_UnlikeFeedItem_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

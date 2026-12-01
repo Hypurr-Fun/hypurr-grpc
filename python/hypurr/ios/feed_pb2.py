@@ -26,7 +26,7 @@ from hypurr.ios import feed_item_pb2 as hypurr_dot_ios_dot_feed__item__pb2
 from hypurr.ios import user_pb2 as hypurr_dot_ios_dot_user__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x15hypurr/ios/feed.proto\x12\nhypurr.ios\x1a\x1ahypurr/ios/feed_item.proto\x1a\x15hypurr/ios/user.proto\"p\n\x0b\x46\x65\x65\x64Request\x12$\n\x05scope\x18\x01 \x01(\x0e\x32\x15.hypurr.ios.FeedScope\x12\'\n\x07\x66ilters\x18\x02 \x03(\x0e\x32\x16.hypurr.ios.FeedFilter\x12\x12\n\npage_token\x18\x03 \x01(\t\"\x8c\x01\n\x0c\x46\x65\x65\x64Response\x12#\n\x05items\x18\x01 \x03(\x0b\x32\x14.hypurr.ios.FeedItem\x12\x17\n\x0fnext_page_token\x18\x02 \x01(\t\x12>\n\x11suggested_traders\x18\x03 \x01(\x0b\x32#.hypurr.ios.SuggestedTradersSection\"Y\n\x17SuggestedTradersSection\x12,\n\x07traders\x18\x01 \x03(\x0b\x32\x1b.hypurr.ios.SuggestedTrader\x12\x10\n\x08has_more\x18\x02 \x01(\x08\"o\n\x0fSuggestedTrader\x12\"\n\x06trader\x18\x01 \x01(\x0b\x32\x12.hypurr.ios.Trader\x12\x38\n\x0emutual_friends\x18\x02 \x01(\x0b\x32 .hypurr.ios.MutualFriendsSummary\"-\n\x17SuggestedTradersRequest\x12\x12\n\npage_token\x18\x01 \x01(\t\"a\n\x18SuggestedTradersResponse\x12,\n\x07traders\x18\x01 \x03(\x0b\x32\x1b.hypurr.ios.SuggestedTrader\x12\x17\n\x0fnext_page_token\x18\x02 \x01(\t\"0\n\x1d\x44ismissSuggestedTraderRequest\x12\x0f\n\x07user_id\x18\x01 \x01(\x03\" \n\x1e\x44ismissSuggestedTraderResponse*p\n\tFeedScope\x12\x1a\n\x16\x46\x45\x45\x44_SCOPE_UNSPECIFIED\x10\x00\x12\x15\n\x11\x46\x45\x45\x44_SCOPE_GLOBAL\x10\x01\x12\x18\n\x14\x46\x45\x45\x44_SCOPE_FOLLOWING\x10\x02\x12\x16\n\x12\x46\x45\x45\x44_SCOPE_FRIENDS\x10\x03\x32\x98\x02\n\x0b\x46\x65\x65\x64Service\x12\x39\n\x04\x46\x65\x65\x64\x12\x17.hypurr.ios.FeedRequest\x1a\x18.hypurr.ios.FeedResponse\x12]\n\x10SuggestedTraders\x12#.hypurr.ios.SuggestedTradersRequest\x1a$.hypurr.ios.SuggestedTradersResponse\x12o\n\x16\x44ismissSuggestedTrader\x12).hypurr.ios.DismissSuggestedTraderRequest\x1a*.hypurr.ios.DismissSuggestedTraderResponseB1Z/gitlab.com/hypurr/hypurr-grpc/go/hypurr/ios;iosb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x15hypurr/ios/feed.proto\x12\nhypurr.ios\x1a\x1ahypurr/ios/feed_item.proto\x1a\x15hypurr/ios/user.proto\"p\n\x0b\x46\x65\x65\x64Request\x12$\n\x05scope\x18\x01 \x01(\x0e\x32\x15.hypurr.ios.FeedScope\x12\'\n\x07\x66ilters\x18\x02 \x03(\x0e\x32\x16.hypurr.ios.FeedFilter\x12\x12\n\npage_token\x18\x03 \x01(\t\"\x8c\x01\n\x0c\x46\x65\x65\x64Response\x12#\n\x05items\x18\x01 \x03(\x0b\x32\x14.hypurr.ios.FeedItem\x12\x17\n\x0fnext_page_token\x18\x02 \x01(\t\x12>\n\x11suggested_traders\x18\x03 \x01(\x0b\x32#.hypurr.ios.SuggestedTradersSection\"Y\n\x17SuggestedTradersSection\x12,\n\x07traders\x18\x01 \x03(\x0b\x32\x1b.hypurr.ios.SuggestedTrader\x12\x10\n\x08has_more\x18\x02 \x01(\x08\"o\n\x0fSuggestedTrader\x12\"\n\x06trader\x18\x01 \x01(\x0b\x32\x12.hypurr.ios.Trader\x12\x38\n\x0emutual_friends\x18\x02 \x01(\x0b\x32 .hypurr.ios.MutualFriendsSummary\"-\n\x17SuggestedTradersRequest\x12\x12\n\npage_token\x18\x01 \x01(\t\"a\n\x18SuggestedTradersResponse\x12,\n\x07traders\x18\x01 \x03(\x0b\x32\x1b.hypurr.ios.SuggestedTrader\x12\x17\n\x0fnext_page_token\x18\x02 \x01(\t\"0\n\x1d\x44ismissSuggestedTraderRequest\x12\x0f\n\x07user_id\x18\x01 \x01(\x03\" \n\x1e\x44ismissSuggestedTraderResponse\"&\n\x13LikeFeedItemRequest\x12\x0f\n\x07item_id\x18\x01 \x01(\t\"(\n\x15UnlikeFeedItemRequest\x12\x0f\n\x07item_id\x18\x01 \x01(\t\"Y\n\x16\x46\x65\x65\x64\x45ngagementResponse\x12\x0f\n\x07item_id\x18\x01 \x01(\t\x12.\n\nengagement\x18\x02 \x01(\x0b\x32\x1a.hypurr.ios.FeedEngagement*p\n\tFeedScope\x12\x1a\n\x16\x46\x45\x45\x44_SCOPE_UNSPECIFIED\x10\x00\x12\x15\n\x11\x46\x45\x45\x44_SCOPE_GLOBAL\x10\x01\x12\x18\n\x14\x46\x45\x45\x44_SCOPE_FOLLOWING\x10\x02\x12\x16\n\x12\x46\x45\x45\x44_SCOPE_FRIENDS\x10\x03\x32\xc6\x03\n\x0b\x46\x65\x65\x64Service\x12\x39\n\x04\x46\x65\x65\x64\x12\x17.hypurr.ios.FeedRequest\x1a\x18.hypurr.ios.FeedResponse\x12]\n\x10SuggestedTraders\x12#.hypurr.ios.SuggestedTradersRequest\x1a$.hypurr.ios.SuggestedTradersResponse\x12o\n\x16\x44ismissSuggestedTrader\x12).hypurr.ios.DismissSuggestedTraderRequest\x1a*.hypurr.ios.DismissSuggestedTraderResponse\x12S\n\x0cLikeFeedItem\x12\x1f.hypurr.ios.LikeFeedItemRequest\x1a\".hypurr.ios.FeedEngagementResponse\x12W\n\x0eUnlikeFeedItem\x12!.hypurr.ios.UnlikeFeedItemRequest\x1a\".hypurr.ios.FeedEngagementResponseB1Z/gitlab.com/hypurr/hypurr-grpc/go/hypurr/ios;iosb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -34,8 +34,8 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'hypurr.ios.feed_pb2', _glob
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'Z/gitlab.com/hypurr/hypurr-grpc/go/hypurr/ios;ios'
-  _globals['_FEEDSCOPE']._serialized_start=779
-  _globals['_FEEDSCOPE']._serialized_end=891
+  _globals['_FEEDSCOPE']._serialized_start=952
+  _globals['_FEEDSCOPE']._serialized_end=1064
   _globals['_FEEDREQUEST']._serialized_start=88
   _globals['_FEEDREQUEST']._serialized_end=200
   _globals['_FEEDRESPONSE']._serialized_start=203
@@ -52,6 +52,12 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_DISMISSSUGGESTEDTRADERREQUEST']._serialized_end=743
   _globals['_DISMISSSUGGESTEDTRADERRESPONSE']._serialized_start=745
   _globals['_DISMISSSUGGESTEDTRADERRESPONSE']._serialized_end=777
-  _globals['_FEEDSERVICE']._serialized_start=894
-  _globals['_FEEDSERVICE']._serialized_end=1174
+  _globals['_LIKEFEEDITEMREQUEST']._serialized_start=779
+  _globals['_LIKEFEEDITEMREQUEST']._serialized_end=817
+  _globals['_UNLIKEFEEDITEMREQUEST']._serialized_start=819
+  _globals['_UNLIKEFEEDITEMREQUEST']._serialized_end=859
+  _globals['_FEEDENGAGEMENTRESPONSE']._serialized_start=861
+  _globals['_FEEDENGAGEMENTRESPONSE']._serialized_end=950
+  _globals['_FEEDSERVICE']._serialized_start=1067
+  _globals['_FEEDSERVICE']._serialized_end=1521
 # @@protoc_insertion_point(module_scope)
