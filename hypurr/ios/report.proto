@@ -14,7 +14,7 @@ message ReportContentRequest {
   oneof target {
     // FeedItem.item_id of a prediction or funs item.
     string item_id = 1;
-    // Comments do not exist yet. A comment target returns NOT_FOUND.
+    // TODO: comments do not exist yet (#44). A comment target returns NOT_FOUND.
     string comment_id = 2;
   }
   // Exactly one reason must be present.

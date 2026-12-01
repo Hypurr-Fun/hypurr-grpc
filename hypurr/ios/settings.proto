@@ -15,7 +15,7 @@ service SettingsService {
 
 message SettingsRequest {}
 message SettingsResponse {
-  string email = 1; // Read-only export delivery address; mobile owns masking. Email changes are deferred.
+  string email = 1; // Read-only export delivery address; mobile owns masking. TODO: email changes do not exist yet.
   SettingsProfile profile = 2; // Required.
   SettingsPreferences preferences = 3; // Required, including all nested sections.
 }

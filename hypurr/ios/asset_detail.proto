@@ -108,7 +108,7 @@ message SpotOrder {
   oneof execution {
     LimitOrder limit = 2;
     TwapOrder twap = 3;
-    // Always a buy. Not sent yet: the backend does not exist.
+    // TODO: always a buy. Not sent yet: the recurring buy backend does not exist (#24).
     RecurringBuy recurring_buy = 4;
   }
 }

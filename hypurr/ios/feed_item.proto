@@ -154,7 +154,7 @@ enum FeedMediaKind {
 
 message FeedEngagement {
   int32 like_count = 1;
-  // Always zero until comments exist.
+  // TODO: always zero until comments exist (#44).
   int32 comment_count = 2;
   bool liked_by_viewer = 3;
   // At most three most recent likers, for the avatar stack.
