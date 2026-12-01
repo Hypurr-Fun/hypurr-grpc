@@ -18,6 +18,7 @@ import { HfunUser } from "./user";
 export interface SearchPeopleRequest {
     /**
      * 1 to 50 characters after the trim. A leading @ is ignored. The case is ignored.
+     * Matches only the username and the display name that the user chose.
      *
      * @generated from protobuf field: string query = 1
      */
@@ -29,7 +30,7 @@ export interface SearchPeopleRequest {
 export interface SearchPeopleResponse {
     /**
      * Best match first, at most 20. Handle matches come before display name matches.
-     * Excludes the viewer and each user with a block to or from the viewer.
+     * Excludes the viewer, private profiles, and each user with a block to or from the viewer.
      *
      * @generated from protobuf field: repeated hypurr.ios.HfunUser people = 1
      */

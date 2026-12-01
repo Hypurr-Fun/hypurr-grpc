@@ -26,6 +26,7 @@ type SearchPeopleRequest struct {
 	unknownFields protoimpl.UnknownFields
 
 	// 1 to 50 characters after the trim. A leading @ is ignored. The case is ignored.
+	// Matches only the username and the display name that the user chose.
 	Query string `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
 }
 
@@ -74,7 +75,7 @@ type SearchPeopleResponse struct {
 	unknownFields protoimpl.UnknownFields
 
 	// Best match first, at most 20. Handle matches come before display name matches.
-	// Excludes the viewer and each user with a block to or from the viewer.
+	// Excludes the viewer, private profiles, and each user with a block to or from the viewer.
 	People []*HfunUser `protobuf:"bytes,1,rep,name=people,proto3" json:"people,omitempty"`
 }
 

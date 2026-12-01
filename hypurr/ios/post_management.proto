@@ -1,0 +1,22 @@
+syntax = "proto3";
+package hypurr.ios;
+option go_package = "gitlab.com/hypurr/hypurr-grpc/go/hypurr/ios;ios";
+
+// Requires settings:write. Manages the acting user's own prediction and funs posts.
+service PostManagementService {
+  rpc SetPostPinned(SetPostPinnedRequest) returns (PostMutationResponse);
+  rpc DeletePost(DeletePostRequest) returns (PostMutationResponse);
+}
+
+message SetPostPinnedRequest {
+  string item_id = 1; // Stable FeedItem.item_id.
+  optional bool pinned = 2; // Required presence. true pins, false unpins this item.
+}
+
+message DeletePostRequest {
+  string item_id = 1; // Stable FeedItem.item_id.
+}
+
+message PostMutationResponse {
+  optional string pinned_item_id = 1; // Current profile pin after this write. Absent when none.
+}
