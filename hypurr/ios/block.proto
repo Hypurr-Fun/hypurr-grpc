@@ -1,0 +1,41 @@
+syntax = "proto3";
+package hypurr.ios;
+option go_package = "gitlab.com/hypurr/hypurr-grpc/go/hypurr/ios;ios";
+
+import "hypurr/ios/user.proto";
+
+// Requires user:read for the list and settings:write for mutations.
+// A blocked user and the blocker do not see each other in the Feed and in suggested traders.
+service BlockService {
+  // Idempotent. Also removes the follows between the two users, in both directions.
+  rpc BlockUser(BlockUserRequest) returns (BlockUserResponse);
+  rpc BlockedUsers(BlockedUsersRequest) returns (BlockedUsersResponse);
+  // Idempotent.
+  rpc UnblockUser(UnblockUserRequest) returns (UnblockUserResponse);
+}
+
+message BlockUserRequest {
+  // A positive canonical HFUN user ID. The viewer's own ID returns INVALID_ARGUMENT.
+  int64 user_id = 1;
+}
+
+message BlockUserResponse {}
+
+message BlockedUsersRequest {
+  // Empty means the first page. The server returns at most 50 users.
+  string page_token = 1;
+}
+
+message BlockedUsersResponse {
+  // Most recently blocked first.
+  repeated HfunUser users = 1;
+  // Empty when the list is exhausted.
+  string next_page_token = 2;
+}
+
+message UnblockUserRequest {
+  // A positive canonical HFUN user ID.
+  int64 user_id = 1;
+}
+
+message UnblockUserResponse {}
