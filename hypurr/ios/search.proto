@@ -1,0 +1,21 @@
+syntax = "proto3";
+package hypurr.ios;
+option go_package = "gitlab.com/hypurr/hypurr-grpc/go/hypurr/ios;ios";
+
+import "hypurr/ios/user.proto";
+
+// Requires user:read.
+service SearchService {
+  rpc SearchPeople(SearchPeopleRequest) returns (SearchPeopleResponse);
+}
+
+message SearchPeopleRequest {
+  // 1 to 50 characters after the trim. A leading @ is ignored. The case is ignored.
+  string query = 1;
+}
+
+message SearchPeopleResponse {
+  // Best match first, at most 20. Handle matches come before display name matches.
+  // Excludes the viewer and each user with a block to or from the viewer.
+  repeated HfunUser people = 1;
+}
