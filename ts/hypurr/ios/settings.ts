@@ -23,7 +23,7 @@ export interface SettingsResponse {
     /**
      * @generated from protobuf field: string email = 1
      */
-    email: string; // Read-only export delivery address; mobile owns masking. Email changes are deferred.
+    email: string; // Read-only export delivery address; mobile owns masking. TODO: email changes do not exist yet.
     /**
      * @generated from protobuf field: hypurr.ios.SettingsProfile profile = 2
      */

@@ -1214,7 +1214,7 @@ type FeedEngagement struct {
 	unknownFields protoimpl.UnknownFields
 
 	LikeCount int32 `protobuf:"varint,1,opt,name=like_count,json=likeCount,proto3" json:"like_count,omitempty"`
-	// Always zero until comments exist.
+	// TODO: always zero until comments exist (#44).
 	CommentCount  int32 `protobuf:"varint,2,opt,name=comment_count,json=commentCount,proto3" json:"comment_count,omitempty"`
 	LikedByViewer bool  `protobuf:"varint,3,opt,name=liked_by_viewer,json=likedByViewer,proto3" json:"liked_by_viewer,omitempty"`
 	// At most three most recent likers, for the avatar stack.

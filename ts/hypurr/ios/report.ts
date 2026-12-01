@@ -31,7 +31,7 @@ export interface ReportContentRequest {
     } | {
         oneofKind: "commentId";
         /**
-         * Comments do not exist yet. A comment target returns NOT_FOUND.
+         * TODO: comments do not exist yet (#44). A comment target returns NOT_FOUND.
          *
          * @generated from protobuf field: string comment_id = 2
          */

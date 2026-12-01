@@ -400,7 +400,7 @@ export interface FeedEngagement {
      */
     likeCount: number;
     /**
-     * Always zero until comments exist.
+     * TODO: always zero until comments exist (#44).
      *
      * @generated from protobuf field: int32 comment_count = 2
      */

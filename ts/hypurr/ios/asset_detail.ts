@@ -281,7 +281,7 @@ export interface SpotOrder {
     } | {
         oneofKind: "recurringBuy";
         /**
-         * Always a buy. Not sent yet: the backend does not exist.
+         * TODO: always a buy. Not sent yet: the recurring buy backend does not exist (#24).
          *
          * @generated from protobuf field: hypurr.ios.RecurringBuy recurring_buy = 4
          */

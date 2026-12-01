@@ -1,0 +1,29 @@
+syntax = "proto3";
+package hypurr.ios;
+option go_package = "gitlab.com/hypurr/hypurr-grpc/go/hypurr/ios;ios";
+
+import "hypurr/ios/position.proto";
+import "hypurr/ios/user.proto";
+
+// Requires user:read. The data covers the trader's public wallets, merged.
+service TraderStreamService {
+  rpc TraderStream(TraderStreamRequest) returns (stream TraderSnapshot);
+}
+
+message TraderStreamRequest {
+  int64 user_id = 1;
+}
+
+message TraderSnapshot {
+  // RFC3339 UTC time at which this internally consistent snapshot was calculated.
+  string as_of = 1;
+  Trader trader = 2;
+  ViewerRelationship relationship = 3;
+  MutualFriendsSummary mutual_friends = 4;
+  // Change over the last 24h.
+  PortfolioValue portfolio_value = 5;
+  // One row per token, position_id "<user_id>:<token ref>". Display order: market value, largest first.
+  repeated SpotHolding spot_holdings = 6;
+  // One row per market, position_id "<user_id>:<market_id>", no auto_close. Display order: notional value, largest first.
+  repeated OpenPerpPosition perp_positions = 7;
+}

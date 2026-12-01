@@ -228,7 +228,7 @@ type SettingsResponse struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	Email       string               `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`             // Read-only export delivery address; mobile owns masking. Email changes are deferred.
+	Email       string               `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`             // Read-only export delivery address; mobile owns masking. TODO: email changes do not exist yet.
 	Profile     *SettingsProfile     `protobuf:"bytes,2,opt,name=profile,proto3" json:"profile,omitempty"`         // Required.
 	Preferences *SettingsPreferences `protobuf:"bytes,3,opt,name=preferences,proto3" json:"preferences,omitempty"` // Required, including all nested sections.
 }

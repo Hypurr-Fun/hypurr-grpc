@@ -1107,7 +1107,7 @@ type SpotOrder_Twap struct {
 }
 
 type SpotOrder_RecurringBuy struct {
-	// Always a buy. Not sent yet: the backend does not exist.
+	// TODO: always a buy. Not sent yet: the recurring buy backend does not exist (#24).
 	RecurringBuy *RecurringBuy `protobuf:"bytes,4,opt,name=recurring_buy,json=recurringBuy,proto3,oneof"`
 }
 

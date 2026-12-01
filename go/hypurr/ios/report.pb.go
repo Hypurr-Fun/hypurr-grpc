@@ -180,7 +180,7 @@ type ReportContentRequest_ItemId struct {
 }
 
 type ReportContentRequest_CommentId struct {
-	// Comments do not exist yet. A comment target returns NOT_FOUND.
+	// TODO: comments do not exist yet (#44). A comment target returns NOT_FOUND.
 	CommentId string `protobuf:"bytes,2,opt,name=comment_id,json=commentId,proto3,oneof"`
 }
 
