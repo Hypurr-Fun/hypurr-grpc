@@ -38,6 +38,8 @@ message TraderProfileResponse {
   TraderPostsResponse posts = 10;
   // True when private and not owner or accepted follower; only user, bio, hero_image_url, x_account, and social are set.
   bool locked = 11;
+  // True when either user blocked the other; only user and blocked are set.
+  bool blocked = 12;
 }
 
 // A linked X account is a verified one.

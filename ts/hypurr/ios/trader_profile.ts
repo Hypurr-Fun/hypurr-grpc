@@ -91,6 +91,12 @@ export interface TraderProfileResponse {
      * @generated from protobuf field: bool locked = 11
      */
     locked: boolean;
+    /**
+     * True when either user blocked the other; only user and blocked are set.
+     *
+     * @generated from protobuf field: bool blocked = 12
+     */
+    blocked: boolean;
 }
 /**
  * A linked X account is a verified one.
@@ -318,7 +324,8 @@ class TraderProfileResponse$Type extends MessageType<TraderProfileResponse> {
             { no: 8, name: "top_trades", kind: "message", repeat: 2 /*RepeatType.UNPACKED*/, T: () => ClosedPosition },
             { no: 9, name: "dashboard", kind: "message", T: () => PortfolioDashboardResponse },
             { no: 10, name: "posts", kind: "message", T: () => TraderPostsResponse },
-            { no: 11, name: "locked", kind: "scalar", T: 8 /*ScalarType.BOOL*/ }
+            { no: 11, name: "locked", kind: "scalar", T: 8 /*ScalarType.BOOL*/ },
+            { no: 12, name: "blocked", kind: "scalar", T: 8 /*ScalarType.BOOL*/ }
         ]);
     }
     create(value?: PartialMessage<TraderProfileResponse>): TraderProfileResponse {
@@ -328,6 +335,7 @@ class TraderProfileResponse$Type extends MessageType<TraderProfileResponse> {
         message.topTenPercent = false;
         message.topTrades = [];
         message.locked = false;
+        message.blocked = false;
         if (value !== undefined)
             reflectionMergePartial<TraderProfileResponse>(this, message, value);
         return message;
@@ -369,6 +377,9 @@ class TraderProfileResponse$Type extends MessageType<TraderProfileResponse> {
                     break;
                 case /* bool locked */ 11:
                     message.locked = reader.bool();
+                    break;
+                case /* bool blocked */ 12:
+                    message.blocked = reader.bool();
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -415,6 +426,9 @@ class TraderProfileResponse$Type extends MessageType<TraderProfileResponse> {
         /* bool locked = 11; */
         if (message.locked !== false)
             writer.tag(11, WireType.Varint).bool(message.locked);
+        /* bool blocked = 12; */
+        if (message.blocked !== false)
+            writer.tag(12, WireType.Varint).bool(message.blocked);
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);

@@ -28,7 +28,7 @@ from hypurr.ios import portfolio_history_pb2 as hypurr_dot_ios_dot_portfolio__hi
 from hypurr.ios import user_pb2 as hypurr_dot_ios_dot_user__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x1fhypurr/ios/trader_profile.proto\x12\nhypurr.ios\x1a\x1ahypurr/ios/feed_item.proto\x1a\x17hypurr/ios/period.proto\x1a\"hypurr/ios/portfolio_history.proto\x1a\x15hypurr/ios/user.proto\"8\n\x14TraderProfileRequest\x12\x14\n\x07user_id\x18\x01 \x01(\x03H\x00\x88\x01\x01\x42\n\n\x08_user_id\"\xa6\x03\n\x15TraderProfileResponse\x12\"\n\x04user\x18\x01 \x01(\x0b\x32\x14.hypurr.ios.HfunUser\x12\x0b\n\x03\x62io\x18\x02 \x01(\t\x12\x16\n\x0ehero_image_url\x18\x03 \x01(\t\x12\'\n\tx_account\x18\x04 \x01(\x0b\x32\x14.hypurr.ios.XAccount\x12\x17\n\x0ftop_ten_percent\x18\x05 \x01(\x08\x12/\n\x06social\x18\x06 \x01(\x0b\x32\x1f.hypurr.ios.TraderSocialSummary\x12&\n\x05stats\x18\x07 \x01(\x0b\x32\x17.hypurr.ios.TraderStats\x12.\n\ntop_trades\x18\x08 \x03(\x0b\x32\x1a.hypurr.ios.ClosedPosition\x12\x39\n\tdashboard\x18\t \x01(\x0b\x32&.hypurr.ios.PortfolioDashboardResponse\x12.\n\x05posts\x18\n \x01(\x0b\x32\x1f.hypurr.ios.TraderPostsResponse\x12\x0e\n\x06locked\x18\x0b \x01(\x08\"\x1f\n\x08XAccount\x12\x13\n\x0bprofile_url\x18\x01 \x01(\t\"\xb9\x01\n\x13TraderSocialSummary\x12\x17\n\x0f\x66ollowing_count\x18\x01 \x01(\x05\x12\x17\n\x0f\x66ollowers_count\x18\x02 \x01(\x05\x12\x34\n\x0crelationship\x18\x03 \x01(\x0b\x32\x1e.hypurr.ios.ViewerRelationship\x12:\n\x10mutual_followers\x18\x04 \x01(\x0b\x32 .hypurr.ios.MutualFriendsSummary\"\x8d\x01\n\x0bTraderStats\x12\x18\n\x10win_rate_percent\x18\x01 \x01(\x01\x12\x13\n\x0btrade_count\x18\x02 \x01(\x05\x12\x1c\n\x14\x61verage_hold_seconds\x18\x03 \x01(\x03\x12\x1a\n\x12\x61ll_time_pnl_cents\x18\x04 \x01(\x03\x12\x15\n\rtrading_since\x18\x05 \x01(\t\"\xac\x01\n\x1fTraderPortfolioDashboardRequest\x12\x14\n\x07user_id\x18\x01 \x01(\x03H\x00\x88\x01\x01\x12\x30\n\x04mode\x18\x02 \x01(\x0e\x32\".hypurr.ios.PortfolioDashboardMode\x12\x35\n\x10portfolio_period\x18\x03 \x01(\x0e\x32\x1b.hypurr.ios.PortfolioPeriodB\n\n\x08_user_id\"\x88\x01\n\"TraderClosedPositionHistoryRequest\x12\x14\n\x07user_id\x18\x01 \x01(\x03H\x00\x88\x01\x01\x12,\n\x04kind\x18\x02 \x01(\x0e\x32\x1e.hypurr.ios.ClosedPositionKind\x12\x12\n\npage_token\x18\x03 \x01(\tB\n\n\x08_user_id\"\x9e\x01\n\x12TraderPostsRequest\x12\x14\n\x07user_id\x18\x01 \x01(\x03H\x00\x88\x01\x01\x12\'\n\x07\x66ilters\x18\x02 \x03(\x0e\x32\x16.hypurr.ios.FeedFilter\x12)\n\x04sort\x18\x03 \x01(\x0e\x32\x1b.hypurr.ios.TraderPostsSort\x12\x12\n\npage_token\x18\x04 \x01(\tB\n\n\x08_user_id\"~\n\x13TraderPostsResponse\x12#\n\x05items\x18\x01 \x03(\x0b\x32\x14.hypurr.ios.FeedItem\x12\x17\n\x0fnext_page_token\x18\x02 \x01(\t\x12)\n\x0bpinned_post\x18\x03 \x01(\x0b\x32\x14.hypurr.ios.FeedItem*p\n\x0fTraderPostsSort\x12!\n\x1dTRADER_POSTS_SORT_UNSPECIFIED\x10\x00\x12\x1c\n\x18TRADER_POSTS_SORT_NEWEST\x10\x01\x12\x1c\n\x18TRADER_POSTS_SORT_OLDEST\x10\x02\x32\xa7\x03\n\x14TraderProfileService\x12T\n\rTraderProfile\x12 .hypurr.ios.TraderProfileRequest\x1a!.hypurr.ios.TraderProfileResponse\x12o\n\x18TraderPortfolioDashboard\x12+.hypurr.ios.TraderPortfolioDashboardRequest\x1a&.hypurr.ios.PortfolioDashboardResponse\x12x\n\x1bTraderClosedPositionHistory\x12..hypurr.ios.TraderClosedPositionHistoryRequest\x1a).hypurr.ios.ClosedPositionHistoryResponse\x12N\n\x0bTraderPosts\x12\x1e.hypurr.ios.TraderPostsRequest\x1a\x1f.hypurr.ios.TraderPostsResponseB1Z/gitlab.com/hypurr/hypurr-grpc/go/hypurr/ios;iosb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x1fhypurr/ios/trader_profile.proto\x12\nhypurr.ios\x1a\x1ahypurr/ios/feed_item.proto\x1a\x17hypurr/ios/period.proto\x1a\"hypurr/ios/portfolio_history.proto\x1a\x15hypurr/ios/user.proto\"8\n\x14TraderProfileRequest\x12\x14\n\x07user_id\x18\x01 \x01(\x03H\x00\x88\x01\x01\x42\n\n\x08_user_id\"\xb7\x03\n\x15TraderProfileResponse\x12\"\n\x04user\x18\x01 \x01(\x0b\x32\x14.hypurr.ios.HfunUser\x12\x0b\n\x03\x62io\x18\x02 \x01(\t\x12\x16\n\x0ehero_image_url\x18\x03 \x01(\t\x12\'\n\tx_account\x18\x04 \x01(\x0b\x32\x14.hypurr.ios.XAccount\x12\x17\n\x0ftop_ten_percent\x18\x05 \x01(\x08\x12/\n\x06social\x18\x06 \x01(\x0b\x32\x1f.hypurr.ios.TraderSocialSummary\x12&\n\x05stats\x18\x07 \x01(\x0b\x32\x17.hypurr.ios.TraderStats\x12.\n\ntop_trades\x18\x08 \x03(\x0b\x32\x1a.hypurr.ios.ClosedPosition\x12\x39\n\tdashboard\x18\t \x01(\x0b\x32&.hypurr.ios.PortfolioDashboardResponse\x12.\n\x05posts\x18\n \x01(\x0b\x32\x1f.hypurr.ios.TraderPostsResponse\x12\x0e\n\x06locked\x18\x0b \x01(\x08\x12\x0f\n\x07\x62locked\x18\x0c \x01(\x08\"\x1f\n\x08XAccount\x12\x13\n\x0bprofile_url\x18\x01 \x01(\t\"\xb9\x01\n\x13TraderSocialSummary\x12\x17\n\x0f\x66ollowing_count\x18\x01 \x01(\x05\x12\x17\n\x0f\x66ollowers_count\x18\x02 \x01(\x05\x12\x34\n\x0crelationship\x18\x03 \x01(\x0b\x32\x1e.hypurr.ios.ViewerRelationship\x12:\n\x10mutual_followers\x18\x04 \x01(\x0b\x32 .hypurr.ios.MutualFriendsSummary\"\x8d\x01\n\x0bTraderStats\x12\x18\n\x10win_rate_percent\x18\x01 \x01(\x01\x12\x13\n\x0btrade_count\x18\x02 \x01(\x05\x12\x1c\n\x14\x61verage_hold_seconds\x18\x03 \x01(\x03\x12\x1a\n\x12\x61ll_time_pnl_cents\x18\x04 \x01(\x03\x12\x15\n\rtrading_since\x18\x05 \x01(\t\"\xac\x01\n\x1fTraderPortfolioDashboardRequest\x12\x14\n\x07user_id\x18\x01 \x01(\x03H\x00\x88\x01\x01\x12\x30\n\x04mode\x18\x02 \x01(\x0e\x32\".hypurr.ios.PortfolioDashboardMode\x12\x35\n\x10portfolio_period\x18\x03 \x01(\x0e\x32\x1b.hypurr.ios.PortfolioPeriodB\n\n\x08_user_id\"\x88\x01\n\"TraderClosedPositionHistoryRequest\x12\x14\n\x07user_id\x18\x01 \x01(\x03H\x00\x88\x01\x01\x12,\n\x04kind\x18\x02 \x01(\x0e\x32\x1e.hypurr.ios.ClosedPositionKind\x12\x12\n\npage_token\x18\x03 \x01(\tB\n\n\x08_user_id\"\x9e\x01\n\x12TraderPostsRequest\x12\x14\n\x07user_id\x18\x01 \x01(\x03H\x00\x88\x01\x01\x12\'\n\x07\x66ilters\x18\x02 \x03(\x0e\x32\x16.hypurr.ios.FeedFilter\x12)\n\x04sort\x18\x03 \x01(\x0e\x32\x1b.hypurr.ios.TraderPostsSort\x12\x12\n\npage_token\x18\x04 \x01(\tB\n\n\x08_user_id\"~\n\x13TraderPostsResponse\x12#\n\x05items\x18\x01 \x03(\x0b\x32\x14.hypurr.ios.FeedItem\x12\x17\n\x0fnext_page_token\x18\x02 \x01(\t\x12)\n\x0bpinned_post\x18\x03 \x01(\x0b\x32\x14.hypurr.ios.FeedItem*p\n\x0fTraderPostsSort\x12!\n\x1dTRADER_POSTS_SORT_UNSPECIFIED\x10\x00\x12\x1c\n\x18TRADER_POSTS_SORT_NEWEST\x10\x01\x12\x1c\n\x18TRADER_POSTS_SORT_OLDEST\x10\x02\x32\xa7\x03\n\x14TraderProfileService\x12T\n\rTraderProfile\x12 .hypurr.ios.TraderProfileRequest\x1a!.hypurr.ios.TraderProfileResponse\x12o\n\x18TraderPortfolioDashboard\x12+.hypurr.ios.TraderPortfolioDashboardRequest\x1a&.hypurr.ios.PortfolioDashboardResponse\x12x\n\x1bTraderClosedPositionHistory\x12..hypurr.ios.TraderClosedPositionHistoryRequest\x1a).hypurr.ios.ClosedPositionHistoryResponse\x12N\n\x0bTraderPosts\x12\x1e.hypurr.ios.TraderPostsRequest\x1a\x1f.hypurr.ios.TraderPostsResponseB1Z/gitlab.com/hypurr/hypurr-grpc/go/hypurr/ios;iosb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -36,26 +36,26 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'hypurr.ios.trader_profile_p
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'Z/gitlab.com/hypurr/hypurr-grpc/go/hypurr/ios;ios'
-  _globals['_TRADERPOSTSSORT']._serialized_start=1610
-  _globals['_TRADERPOSTSSORT']._serialized_end=1722
+  _globals['_TRADERPOSTSSORT']._serialized_start=1627
+  _globals['_TRADERPOSTSSORT']._serialized_end=1739
   _globals['_TRADERPROFILEREQUEST']._serialized_start=159
   _globals['_TRADERPROFILEREQUEST']._serialized_end=215
   _globals['_TRADERPROFILERESPONSE']._serialized_start=218
-  _globals['_TRADERPROFILERESPONSE']._serialized_end=640
-  _globals['_XACCOUNT']._serialized_start=642
-  _globals['_XACCOUNT']._serialized_end=673
-  _globals['_TRADERSOCIALSUMMARY']._serialized_start=676
-  _globals['_TRADERSOCIALSUMMARY']._serialized_end=861
-  _globals['_TRADERSTATS']._serialized_start=864
-  _globals['_TRADERSTATS']._serialized_end=1005
-  _globals['_TRADERPORTFOLIODASHBOARDREQUEST']._serialized_start=1008
-  _globals['_TRADERPORTFOLIODASHBOARDREQUEST']._serialized_end=1180
-  _globals['_TRADERCLOSEDPOSITIONHISTORYREQUEST']._serialized_start=1183
-  _globals['_TRADERCLOSEDPOSITIONHISTORYREQUEST']._serialized_end=1319
-  _globals['_TRADERPOSTSREQUEST']._serialized_start=1322
-  _globals['_TRADERPOSTSREQUEST']._serialized_end=1480
-  _globals['_TRADERPOSTSRESPONSE']._serialized_start=1482
-  _globals['_TRADERPOSTSRESPONSE']._serialized_end=1608
-  _globals['_TRADERPROFILESERVICE']._serialized_start=1725
-  _globals['_TRADERPROFILESERVICE']._serialized_end=2148
+  _globals['_TRADERPROFILERESPONSE']._serialized_end=657
+  _globals['_XACCOUNT']._serialized_start=659
+  _globals['_XACCOUNT']._serialized_end=690
+  _globals['_TRADERSOCIALSUMMARY']._serialized_start=693
+  _globals['_TRADERSOCIALSUMMARY']._serialized_end=878
+  _globals['_TRADERSTATS']._serialized_start=881
+  _globals['_TRADERSTATS']._serialized_end=1022
+  _globals['_TRADERPORTFOLIODASHBOARDREQUEST']._serialized_start=1025
+  _globals['_TRADERPORTFOLIODASHBOARDREQUEST']._serialized_end=1197
+  _globals['_TRADERCLOSEDPOSITIONHISTORYREQUEST']._serialized_start=1200
+  _globals['_TRADERCLOSEDPOSITIONHISTORYREQUEST']._serialized_end=1336
+  _globals['_TRADERPOSTSREQUEST']._serialized_start=1339
+  _globals['_TRADERPOSTSREQUEST']._serialized_end=1497
+  _globals['_TRADERPOSTSRESPONSE']._serialized_start=1499
+  _globals['_TRADERPOSTSRESPONSE']._serialized_end=1625
+  _globals['_TRADERPROFILESERVICE']._serialized_start=1742
+  _globals['_TRADERPROFILESERVICE']._serialized_end=2165
 # @@protoc_insertion_point(module_scope)
