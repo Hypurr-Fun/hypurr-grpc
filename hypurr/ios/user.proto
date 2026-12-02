@@ -35,11 +35,16 @@ enum TraderBadge {
   TRADER_BADGE_BLUE = 4; // More than 0 HFUN.
 }
 
+enum FollowStatus {
+  FOLLOW_STATUS_NONE = 0;
+  FOLLOW_STATUS_REQUESTED = 1; // Pending until the private profile's owner accepts.
+  FOLLOW_STATUS_ACCEPTED = 2;
+}
+
 // ViewerRelationship describes each follow direction at response time.
-// Both fields are true for mutual follows.
 message ViewerRelationship {
-  bool viewer_follows = 1;
-  bool follows_viewer = 2;
+  FollowStatus viewer_follow_status = 1; // The viewer's follow of this user.
+  FollowStatus user_follow_status = 2;   // This user's follow of the viewer.
 }
 
 // People the viewer follows who also follow the subject user.

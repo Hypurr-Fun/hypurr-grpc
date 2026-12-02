@@ -97,6 +97,47 @@ export interface FollowingRequest {
     pageToken: string;
 }
 /**
+ * Pending requests to follow the viewer, newest first.
+ * total_count counts every pending request, and each row's user_follow_status is REQUESTED.
+ *
+ * @generated from protobuf message hypurr.ios.FollowRequestsRequest
+ */
+export interface FollowRequestsRequest {
+    /**
+     * Empty means the first page. The server returns at most 50 users.
+     *
+     * @generated from protobuf field: string page_token = 1
+     */
+    pageToken: string;
+}
+/**
+ * Responding to a request that no longer exists succeeds without change.
+ * Returns the viewer's relationship to the requester.
+ *
+ * @generated from protobuf message hypurr.ios.RespondFollowRequestRequest
+ */
+export interface RespondFollowRequestRequest {
+    /**
+     * @generated from protobuf field: int64 user_id = 1
+     */
+    userId: number; // The requester. A positive canonical HFUN user ID.
+    /**
+     * @generated from protobuf field: bool accept = 2
+     */
+    accept: boolean; // False declines and deletes the request.
+}
+/**
+ * Removes one of the viewer's accepted followers. Succeeds when the user does not follow the viewer.
+ *
+ * @generated from protobuf message hypurr.ios.RemoveFollowerRequest
+ */
+export interface RemoveFollowerRequest {
+    /**
+     * @generated from protobuf field: int64 user_id = 1
+     */
+    userId: number; // A positive canonical HFUN user ID.
+}
+/**
  * @generated from protobuf message hypurr.ios.FollowListResponse
  */
 export interface FollowListResponse {
@@ -398,6 +439,155 @@ class FollowingRequest$Type extends MessageType<FollowingRequest> {
  */
 export const FollowingRequest = new FollowingRequest$Type();
 // @generated message type with reflection information, may provide speed optimized methods
+class FollowRequestsRequest$Type extends MessageType<FollowRequestsRequest> {
+    constructor() {
+        super("hypurr.ios.FollowRequestsRequest", [
+            { no: 1, name: "page_token", kind: "scalar", T: 9 /*ScalarType.STRING*/ }
+        ]);
+    }
+    create(value?: PartialMessage<FollowRequestsRequest>): FollowRequestsRequest {
+        const message = globalThis.Object.create((this.messagePrototype!));
+        message.pageToken = "";
+        if (value !== undefined)
+            reflectionMergePartial<FollowRequestsRequest>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: FollowRequestsRequest): FollowRequestsRequest {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* string page_token */ 1:
+                    message.pageToken = reader.string();
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: FollowRequestsRequest, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* string page_token = 1; */
+        if (message.pageToken !== "")
+            writer.tag(1, WireType.LengthDelimited).string(message.pageToken);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message hypurr.ios.FollowRequestsRequest
+ */
+export const FollowRequestsRequest = new FollowRequestsRequest$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class RespondFollowRequestRequest$Type extends MessageType<RespondFollowRequestRequest> {
+    constructor() {
+        super("hypurr.ios.RespondFollowRequestRequest", [
+            { no: 1, name: "user_id", kind: "scalar", T: 3 /*ScalarType.INT64*/, L: 2 /*LongType.NUMBER*/ },
+            { no: 2, name: "accept", kind: "scalar", T: 8 /*ScalarType.BOOL*/ }
+        ]);
+    }
+    create(value?: PartialMessage<RespondFollowRequestRequest>): RespondFollowRequestRequest {
+        const message = globalThis.Object.create((this.messagePrototype!));
+        message.userId = 0;
+        message.accept = false;
+        if (value !== undefined)
+            reflectionMergePartial<RespondFollowRequestRequest>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: RespondFollowRequestRequest): RespondFollowRequestRequest {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* int64 user_id */ 1:
+                    message.userId = reader.int64().toNumber();
+                    break;
+                case /* bool accept */ 2:
+                    message.accept = reader.bool();
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: RespondFollowRequestRequest, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* int64 user_id = 1; */
+        if (message.userId !== 0)
+            writer.tag(1, WireType.Varint).int64(message.userId);
+        /* bool accept = 2; */
+        if (message.accept !== false)
+            writer.tag(2, WireType.Varint).bool(message.accept);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message hypurr.ios.RespondFollowRequestRequest
+ */
+export const RespondFollowRequestRequest = new RespondFollowRequestRequest$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class RemoveFollowerRequest$Type extends MessageType<RemoveFollowerRequest> {
+    constructor() {
+        super("hypurr.ios.RemoveFollowerRequest", [
+            { no: 1, name: "user_id", kind: "scalar", T: 3 /*ScalarType.INT64*/, L: 2 /*LongType.NUMBER*/ }
+        ]);
+    }
+    create(value?: PartialMessage<RemoveFollowerRequest>): RemoveFollowerRequest {
+        const message = globalThis.Object.create((this.messagePrototype!));
+        message.userId = 0;
+        if (value !== undefined)
+            reflectionMergePartial<RemoveFollowerRequest>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: RemoveFollowerRequest): RemoveFollowerRequest {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* int64 user_id */ 1:
+                    message.userId = reader.int64().toNumber();
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: RemoveFollowerRequest, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* int64 user_id = 1; */
+        if (message.userId !== 0)
+            writer.tag(1, WireType.Varint).int64(message.userId);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message hypurr.ios.RemoveFollowerRequest
+ */
+export const RemoveFollowerRequest = new RemoveFollowerRequest$Type();
+// @generated message type with reflection information, may provide speed optimized methods
 class FollowListResponse$Type extends MessageType<FollowListResponse> {
     constructor() {
         super("hypurr.ios.FollowListResponse", [
@@ -527,5 +717,8 @@ export const FollowService = new ServiceType("hypurr.ios.FollowService", [
     { name: "Follow", options: {}, I: FollowRequest, O: RelationshipResponse },
     { name: "Unfollow", options: {}, I: UnfollowRequest, O: RelationshipResponse },
     { name: "Followers", options: {}, I: FollowersRequest, O: FollowListResponse },
-    { name: "Following", options: {}, I: FollowingRequest, O: FollowListResponse }
+    { name: "Following", options: {}, I: FollowingRequest, O: FollowListResponse },
+    { name: "FollowRequests", options: {}, I: FollowRequestsRequest, O: FollowListResponse },
+    { name: "RespondFollowRequest", options: {}, I: RespondFollowRequestRequest, O: RelationshipResponse },
+    { name: "RemoveFollower", options: {}, I: RemoveFollowerRequest, O: RelationshipResponse }
 ]);

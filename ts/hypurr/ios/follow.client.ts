@@ -4,6 +4,9 @@
 import type { RpcTransport } from "@protobuf-ts/runtime-rpc";
 import type { ServiceInfo } from "@protobuf-ts/runtime-rpc";
 import { FollowService } from "./follow";
+import type { RemoveFollowerRequest } from "./follow";
+import type { RespondFollowRequestRequest } from "./follow";
+import type { FollowRequestsRequest } from "./follow";
 import type { FollowingRequest } from "./follow";
 import type { FollowListResponse } from "./follow";
 import type { FollowersRequest } from "./follow";
@@ -15,7 +18,6 @@ import type { UnaryCall } from "@protobuf-ts/runtime-rpc";
 import type { RpcOptions } from "@protobuf-ts/runtime-rpc";
 /**
  * Requires user:read for lists and settings:write for mutations.
- * Relationship booleans are true only for accepted follows.
  * Private profiles keep new follows pending until the owner accepts them.
  * Only owners and accepted followers can read a private profile's lists.
  *
@@ -38,10 +40,21 @@ export interface IFollowServiceClient {
      * @generated from protobuf rpc: Following
      */
     following(input: FollowingRequest, options?: RpcOptions): UnaryCall<FollowingRequest, FollowListResponse>;
+    /**
+     * @generated from protobuf rpc: FollowRequests
+     */
+    followRequests(input: FollowRequestsRequest, options?: RpcOptions): UnaryCall<FollowRequestsRequest, FollowListResponse>;
+    /**
+     * @generated from protobuf rpc: RespondFollowRequest
+     */
+    respondFollowRequest(input: RespondFollowRequestRequest, options?: RpcOptions): UnaryCall<RespondFollowRequestRequest, RelationshipResponse>;
+    /**
+     * @generated from protobuf rpc: RemoveFollower
+     */
+    removeFollower(input: RemoveFollowerRequest, options?: RpcOptions): UnaryCall<RemoveFollowerRequest, RelationshipResponse>;
 }
 /**
  * Requires user:read for lists and settings:write for mutations.
- * Relationship booleans are true only for accepted follows.
  * Private profiles keep new follows pending until the owner accepts them.
  * Only owners and accepted followers can read a private profile's lists.
  *
@@ -80,5 +93,26 @@ export class FollowServiceClient implements IFollowServiceClient, ServiceInfo {
     following(input: FollowingRequest, options?: RpcOptions): UnaryCall<FollowingRequest, FollowListResponse> {
         const method = this.methods[3], opt = this._transport.mergeOptions(options);
         return stackIntercept<FollowingRequest, FollowListResponse>("unary", this._transport, method, opt, input);
+    }
+    /**
+     * @generated from protobuf rpc: FollowRequests
+     */
+    followRequests(input: FollowRequestsRequest, options?: RpcOptions): UnaryCall<FollowRequestsRequest, FollowListResponse> {
+        const method = this.methods[4], opt = this._transport.mergeOptions(options);
+        return stackIntercept<FollowRequestsRequest, FollowListResponse>("unary", this._transport, method, opt, input);
+    }
+    /**
+     * @generated from protobuf rpc: RespondFollowRequest
+     */
+    respondFollowRequest(input: RespondFollowRequestRequest, options?: RpcOptions): UnaryCall<RespondFollowRequestRequest, RelationshipResponse> {
+        const method = this.methods[5], opt = this._transport.mergeOptions(options);
+        return stackIntercept<RespondFollowRequestRequest, RelationshipResponse>("unary", this._transport, method, opt, input);
+    }
+    /**
+     * @generated from protobuf rpc: RemoveFollower
+     */
+    removeFollower(input: RemoveFollowerRequest, options?: RpcOptions): UnaryCall<RemoveFollowerRequest, RelationshipResponse> {
+        const method = this.methods[6], opt = this._transport.mergeOptions(options);
+        return stackIntercept<RemoveFollowerRequest, RelationshipResponse>("unary", this._transport, method, opt, input);
     }
 }

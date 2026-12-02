@@ -174,6 +174,14 @@ export interface SettingsFriendsAndFeedNotifications {
      * @generated from protobuf field: bool milestones = 5
      */
     milestones: boolean;
+    /**
+     * @generated from protobuf field: bool follow_requests = 6
+     */
+    followRequests: boolean; // Someone asks to follow the viewer's private profile.
+    /**
+     * @generated from protobuf field: bool follow_request_accepted = 7
+     */
+    followRequestAccepted: boolean; // A private profile accepts the viewer's request.
 }
 /**
  * @generated from protobuf message hypurr.ios.SettingsFeed
@@ -314,6 +322,14 @@ export interface SettingsFriendsAndFeedNotificationsPatch {
      * @generated from protobuf field: optional bool milestones = 5
      */
     milestones?: boolean;
+    /**
+     * @generated from protobuf field: optional bool follow_requests = 6
+     */
+    followRequests?: boolean;
+    /**
+     * @generated from protobuf field: optional bool follow_request_accepted = 7
+     */
+    followRequestAccepted?: boolean;
 }
 /**
  * @generated from protobuf message hypurr.ios.SettingsFeedPatch
@@ -1019,7 +1035,9 @@ class SettingsFriendsAndFeedNotifications$Type extends MessageType<SettingsFrien
             { no: 2, name: "friend_gets_liquidated", kind: "scalar", T: 8 /*ScalarType.BOOL*/ },
             { no: 3, name: "new_follower", kind: "scalar", T: 8 /*ScalarType.BOOL*/ },
             { no: 4, name: "likes_on_my_post", kind: "scalar", T: 8 /*ScalarType.BOOL*/ },
-            { no: 5, name: "milestones", kind: "scalar", T: 8 /*ScalarType.BOOL*/ }
+            { no: 5, name: "milestones", kind: "scalar", T: 8 /*ScalarType.BOOL*/ },
+            { no: 6, name: "follow_requests", kind: "scalar", T: 8 /*ScalarType.BOOL*/ },
+            { no: 7, name: "follow_request_accepted", kind: "scalar", T: 8 /*ScalarType.BOOL*/ }
         ]);
     }
     create(value?: PartialMessage<SettingsFriendsAndFeedNotifications>): SettingsFriendsAndFeedNotifications {
@@ -1029,6 +1047,8 @@ class SettingsFriendsAndFeedNotifications$Type extends MessageType<SettingsFrien
         message.newFollower = false;
         message.likesOnMyPost = false;
         message.milestones = false;
+        message.followRequests = false;
+        message.followRequestAccepted = false;
         if (value !== undefined)
             reflectionMergePartial<SettingsFriendsAndFeedNotifications>(this, message, value);
         return message;
@@ -1052,6 +1072,12 @@ class SettingsFriendsAndFeedNotifications$Type extends MessageType<SettingsFrien
                     break;
                 case /* bool milestones */ 5:
                     message.milestones = reader.bool();
+                    break;
+                case /* bool follow_requests */ 6:
+                    message.followRequests = reader.bool();
+                    break;
+                case /* bool follow_request_accepted */ 7:
+                    message.followRequestAccepted = reader.bool();
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -1080,6 +1106,12 @@ class SettingsFriendsAndFeedNotifications$Type extends MessageType<SettingsFrien
         /* bool milestones = 5; */
         if (message.milestones !== false)
             writer.tag(5, WireType.Varint).bool(message.milestones);
+        /* bool follow_requests = 6; */
+        if (message.followRequests !== false)
+            writer.tag(6, WireType.Varint).bool(message.followRequests);
+        /* bool follow_request_accepted = 7; */
+        if (message.followRequestAccepted !== false)
+            writer.tag(7, WireType.Varint).bool(message.followRequestAccepted);
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
@@ -1447,7 +1479,9 @@ class SettingsFriendsAndFeedNotificationsPatch$Type extends MessageType<Settings
             { no: 2, name: "friend_gets_liquidated", kind: "scalar", opt: true, T: 8 /*ScalarType.BOOL*/ },
             { no: 3, name: "new_follower", kind: "scalar", opt: true, T: 8 /*ScalarType.BOOL*/ },
             { no: 4, name: "likes_on_my_post", kind: "scalar", opt: true, T: 8 /*ScalarType.BOOL*/ },
-            { no: 5, name: "milestones", kind: "scalar", opt: true, T: 8 /*ScalarType.BOOL*/ }
+            { no: 5, name: "milestones", kind: "scalar", opt: true, T: 8 /*ScalarType.BOOL*/ },
+            { no: 6, name: "follow_requests", kind: "scalar", opt: true, T: 8 /*ScalarType.BOOL*/ },
+            { no: 7, name: "follow_request_accepted", kind: "scalar", opt: true, T: 8 /*ScalarType.BOOL*/ }
         ]);
     }
     create(value?: PartialMessage<SettingsFriendsAndFeedNotificationsPatch>): SettingsFriendsAndFeedNotificationsPatch {
@@ -1476,6 +1510,12 @@ class SettingsFriendsAndFeedNotificationsPatch$Type extends MessageType<Settings
                 case /* optional bool milestones */ 5:
                     message.milestones = reader.bool();
                     break;
+                case /* optional bool follow_requests */ 6:
+                    message.followRequests = reader.bool();
+                    break;
+                case /* optional bool follow_request_accepted */ 7:
+                    message.followRequestAccepted = reader.bool();
+                    break;
                 default:
                     let u = options.readUnknownField;
                     if (u === "throw")
@@ -1503,6 +1543,12 @@ class SettingsFriendsAndFeedNotificationsPatch$Type extends MessageType<Settings
         /* optional bool milestones = 5; */
         if (message.milestones !== undefined)
             writer.tag(5, WireType.Varint).bool(message.milestones);
+        /* optional bool follow_requests = 6; */
+        if (message.followRequests !== undefined)
+            writer.tag(6, WireType.Varint).bool(message.followRequests);
+        /* optional bool follow_request_accepted = 7; */
+        if (message.followRequestAccepted !== undefined)
+            writer.tag(7, WireType.Varint).bool(message.followRequestAccepted);
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);

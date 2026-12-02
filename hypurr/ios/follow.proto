@@ -5,7 +5,6 @@ option go_package = "gitlab.com/hypurr/hypurr-grpc/go/hypurr/ios;ios";
 import "hypurr/ios/user.proto";
 
 // Requires user:read for lists and settings:write for mutations.
-// Relationship booleans are true only for accepted follows.
 // Private profiles keep new follows pending until the owner accepts them.
 // Only owners and accepted followers can read a private profile's lists.
 service FollowService {
@@ -13,6 +12,9 @@ service FollowService {
   rpc Unfollow(UnfollowRequest) returns (RelationshipResponse);
   rpc Followers(FollowersRequest) returns (FollowListResponse);
   rpc Following(FollowingRequest) returns (FollowListResponse);
+  rpc FollowRequests(FollowRequestsRequest) returns (FollowListResponse);
+  rpc RespondFollowRequest(RespondFollowRequestRequest) returns (RelationshipResponse);
+  rpc RemoveFollower(RemoveFollowerRequest) returns (RelationshipResponse);
 }
 
 // Following an already followed user succeeds without changing the follow.
@@ -50,6 +52,25 @@ message FollowingRequest {
   // Empty means the first page. The server returns at most 50 users.
   // Tokens are specific to the viewer, list owner, and direction.
   string page_token = 2;
+}
+
+// Pending requests to follow the viewer, newest first.
+// total_count counts every pending request, and each row's user_follow_status is REQUESTED.
+message FollowRequestsRequest {
+  // Empty means the first page. The server returns at most 50 users.
+  string page_token = 1;
+}
+
+// Responding to a request that no longer exists succeeds without change.
+// Returns the viewer's relationship to the requester.
+message RespondFollowRequestRequest {
+  int64 user_id = 1; // The requester. A positive canonical HFUN user ID.
+  bool accept = 2;   // False declines and deletes the request.
+}
+
+// Removes one of the viewer's accepted followers. Succeeds when the user does not follow the viewer.
+message RemoveFollowerRequest {
+  int64 user_id = 1; // A positive canonical HFUN user ID.
 }
 
 message FollowListResponse {

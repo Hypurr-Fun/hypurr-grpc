@@ -27,7 +27,6 @@ if _version_not_supported:
 
 class FollowServiceStub:
     """Requires user:read for lists and settings:write for mutations.
-    Relationship booleans are true only for accepted follows.
     Private profiles keep new follows pending until the owner accepts them.
     Only owners and accepted followers can read a private profile's lists.
     """
@@ -58,11 +57,25 @@ class FollowServiceStub:
                 request_serializer=hypurr_dot_ios_dot_follow__pb2.FollowingRequest.SerializeToString,
                 response_deserializer=hypurr_dot_ios_dot_follow__pb2.FollowListResponse.FromString,
                 _registered_method=True)
+        self.FollowRequests = channel.unary_unary(
+                '/hypurr.ios.FollowService/FollowRequests',
+                request_serializer=hypurr_dot_ios_dot_follow__pb2.FollowRequestsRequest.SerializeToString,
+                response_deserializer=hypurr_dot_ios_dot_follow__pb2.FollowListResponse.FromString,
+                _registered_method=True)
+        self.RespondFollowRequest = channel.unary_unary(
+                '/hypurr.ios.FollowService/RespondFollowRequest',
+                request_serializer=hypurr_dot_ios_dot_follow__pb2.RespondFollowRequestRequest.SerializeToString,
+                response_deserializer=hypurr_dot_ios_dot_follow__pb2.RelationshipResponse.FromString,
+                _registered_method=True)
+        self.RemoveFollower = channel.unary_unary(
+                '/hypurr.ios.FollowService/RemoveFollower',
+                request_serializer=hypurr_dot_ios_dot_follow__pb2.RemoveFollowerRequest.SerializeToString,
+                response_deserializer=hypurr_dot_ios_dot_follow__pb2.RelationshipResponse.FromString,
+                _registered_method=True)
 
 
 class FollowServiceServicer:
     """Requires user:read for lists and settings:write for mutations.
-    Relationship booleans are true only for accepted follows.
     Private profiles keep new follows pending until the owner accepts them.
     Only owners and accepted followers can read a private profile's lists.
     """
@@ -91,6 +104,24 @@ class FollowServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def FollowRequests(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def RespondFollowRequest(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def RemoveFollower(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_FollowServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -114,6 +145,21 @@ def add_FollowServiceServicer_to_server(servicer, server):
                     request_deserializer=hypurr_dot_ios_dot_follow__pb2.FollowingRequest.FromString,
                     response_serializer=hypurr_dot_ios_dot_follow__pb2.FollowListResponse.SerializeToString,
             ),
+            'FollowRequests': grpc.unary_unary_rpc_method_handler(
+                    servicer.FollowRequests,
+                    request_deserializer=hypurr_dot_ios_dot_follow__pb2.FollowRequestsRequest.FromString,
+                    response_serializer=hypurr_dot_ios_dot_follow__pb2.FollowListResponse.SerializeToString,
+            ),
+            'RespondFollowRequest': grpc.unary_unary_rpc_method_handler(
+                    servicer.RespondFollowRequest,
+                    request_deserializer=hypurr_dot_ios_dot_follow__pb2.RespondFollowRequestRequest.FromString,
+                    response_serializer=hypurr_dot_ios_dot_follow__pb2.RelationshipResponse.SerializeToString,
+            ),
+            'RemoveFollower': grpc.unary_unary_rpc_method_handler(
+                    servicer.RemoveFollower,
+                    request_deserializer=hypurr_dot_ios_dot_follow__pb2.RemoveFollowerRequest.FromString,
+                    response_serializer=hypurr_dot_ios_dot_follow__pb2.RelationshipResponse.SerializeToString,
+            ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
             'hypurr.ios.FollowService', rpc_method_handlers)
@@ -124,7 +170,6 @@ def add_FollowServiceServicer_to_server(servicer, server):
  # This class is part of an EXPERIMENTAL API.
 class FollowService:
     """Requires user:read for lists and settings:write for mutations.
-    Relationship booleans are true only for accepted follows.
     Private profiles keep new follows pending until the owner accepts them.
     Only owners and accepted followers can read a private profile's lists.
     """
@@ -227,6 +272,87 @@ class FollowService:
             '/hypurr.ios.FollowService/Following',
             hypurr_dot_ios_dot_follow__pb2.FollowingRequest.SerializeToString,
             hypurr_dot_ios_dot_follow__pb2.FollowListResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def FollowRequests(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/hypurr.ios.FollowService/FollowRequests',
+            hypurr_dot_ios_dot_follow__pb2.FollowRequestsRequest.SerializeToString,
+            hypurr_dot_ios_dot_follow__pb2.FollowListResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def RespondFollowRequest(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/hypurr.ios.FollowService/RespondFollowRequest',
+            hypurr_dot_ios_dot_follow__pb2.RespondFollowRequestRequest.SerializeToString,
+            hypurr_dot_ios_dot_follow__pb2.RelationshipResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def RemoveFollower(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/hypurr.ios.FollowService/RemoveFollower',
+            hypurr_dot_ios_dot_follow__pb2.RemoveFollowerRequest.SerializeToString,
+            hypurr_dot_ios_dot_follow__pb2.RelationshipResponse.FromString,
             options,
             channel_credentials,
             insecure,

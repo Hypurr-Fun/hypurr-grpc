@@ -56,19 +56,18 @@ export interface HfunUser {
 }
 /**
  * ViewerRelationship describes each follow direction at response time.
- * Both fields are true for mutual follows.
  *
  * @generated from protobuf message hypurr.ios.ViewerRelationship
  */
 export interface ViewerRelationship {
     /**
-     * @generated from protobuf field: bool viewer_follows = 1
+     * @generated from protobuf field: hypurr.ios.FollowStatus viewer_follow_status = 1
      */
-    viewerFollows: boolean;
+    viewerFollowStatus: FollowStatus; // The viewer's follow of this user.
     /**
-     * @generated from protobuf field: bool follows_viewer = 2
+     * @generated from protobuf field: hypurr.ios.FollowStatus user_follow_status = 2
      */
-    followsViewer: boolean;
+    userFollowStatus: FollowStatus; // This user's follow of the viewer.
 }
 /**
  * People the viewer follows who also follow the subject user.
@@ -144,6 +143,25 @@ export enum TraderBadge {
      * @generated from protobuf enum value: TRADER_BADGE_BLUE = 4;
      */
     BLUE = 4
+}
+/**
+ * @generated from protobuf enum hypurr.ios.FollowStatus
+ */
+export enum FollowStatus {
+    /**
+     * @generated from protobuf enum value: FOLLOW_STATUS_NONE = 0;
+     */
+    NONE = 0,
+    /**
+     * Pending until the private profile's owner accepts.
+     *
+     * @generated from protobuf enum value: FOLLOW_STATUS_REQUESTED = 1;
+     */
+    REQUESTED = 1,
+    /**
+     * @generated from protobuf enum value: FOLLOW_STATUS_ACCEPTED = 2;
+     */
+    ACCEPTED = 2
 }
 // @generated message type with reflection information, may provide speed optimized methods
 class CurrentUserRequest$Type extends MessageType<CurrentUserRequest> {
@@ -274,14 +292,14 @@ export const HfunUser = new HfunUser$Type();
 class ViewerRelationship$Type extends MessageType<ViewerRelationship> {
     constructor() {
         super("hypurr.ios.ViewerRelationship", [
-            { no: 1, name: "viewer_follows", kind: "scalar", T: 8 /*ScalarType.BOOL*/ },
-            { no: 2, name: "follows_viewer", kind: "scalar", T: 8 /*ScalarType.BOOL*/ }
+            { no: 1, name: "viewer_follow_status", kind: "enum", T: () => ["hypurr.ios.FollowStatus", FollowStatus, "FOLLOW_STATUS_"] },
+            { no: 2, name: "user_follow_status", kind: "enum", T: () => ["hypurr.ios.FollowStatus", FollowStatus, "FOLLOW_STATUS_"] }
         ]);
     }
     create(value?: PartialMessage<ViewerRelationship>): ViewerRelationship {
         const message = globalThis.Object.create((this.messagePrototype!));
-        message.viewerFollows = false;
-        message.followsViewer = false;
+        message.viewerFollowStatus = 0;
+        message.userFollowStatus = 0;
         if (value !== undefined)
             reflectionMergePartial<ViewerRelationship>(this, message, value);
         return message;
@@ -291,11 +309,11 @@ class ViewerRelationship$Type extends MessageType<ViewerRelationship> {
         while (reader.pos < end) {
             let [fieldNo, wireType] = reader.tag();
             switch (fieldNo) {
-                case /* bool viewer_follows */ 1:
-                    message.viewerFollows = reader.bool();
+                case /* hypurr.ios.FollowStatus viewer_follow_status */ 1:
+                    message.viewerFollowStatus = reader.int32();
                     break;
-                case /* bool follows_viewer */ 2:
-                    message.followsViewer = reader.bool();
+                case /* hypurr.ios.FollowStatus user_follow_status */ 2:
+                    message.userFollowStatus = reader.int32();
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -309,12 +327,12 @@ class ViewerRelationship$Type extends MessageType<ViewerRelationship> {
         return message;
     }
     internalBinaryWrite(message: ViewerRelationship, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
-        /* bool viewer_follows = 1; */
-        if (message.viewerFollows !== false)
-            writer.tag(1, WireType.Varint).bool(message.viewerFollows);
-        /* bool follows_viewer = 2; */
-        if (message.followsViewer !== false)
-            writer.tag(2, WireType.Varint).bool(message.followsViewer);
+        /* hypurr.ios.FollowStatus viewer_follow_status = 1; */
+        if (message.viewerFollowStatus !== 0)
+            writer.tag(1, WireType.Varint).int32(message.viewerFollowStatus);
+        /* hypurr.ios.FollowStatus user_follow_status = 2; */
+        if (message.userFollowStatus !== 0)
+            writer.tag(2, WireType.Varint).int32(message.userFollowStatus);
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);

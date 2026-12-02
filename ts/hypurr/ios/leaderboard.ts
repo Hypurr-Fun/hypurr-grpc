@@ -159,19 +159,19 @@ export enum LeaderboardScope {
      */
     UNSPECIFIED = 0,
     /**
-     * Everyone.
+     * Every public profile.
      *
      * @generated from protobuf enum value: LEADERBOARD_SCOPE_GLOBAL = 1;
      */
     GLOBAL = 1,
     /**
-     * The viewer and people they follow.
+     * The viewer and accepted follows.
      *
      * @generated from protobuf enum value: LEADERBOARD_SCOPE_FOLLOWING = 2;
      */
     FOLLOWING = 2,
     /**
-     * The viewer and mutual follows.
+     * The viewer and mutual accepted follows.
      *
      * @generated from protobuf enum value: LEADERBOARD_SCOPE_FRIENDS = 3;
      */
@@ -242,7 +242,13 @@ export enum LeaderboardUnrankedReason {
      *
      * @generated from protobuf enum value: LEADERBOARD_UNRANKED_REASON_HIDDEN_BY_USER = 2;
      */
-    HIDDEN_BY_USER = 2
+    HIDDEN_BY_USER = 2,
+    /**
+     * The viewer's profile is private, so it is not ranked globally.
+     *
+     * @generated from protobuf enum value: LEADERBOARD_UNRANKED_REASON_PRIVATE_PROFILE = 3;
+     */
+    PRIVATE_PROFILE = 3
 }
 // @generated message type with reflection information, may provide speed optimized methods
 class TopTradersRequest$Type extends MessageType<TopTradersRequest> {

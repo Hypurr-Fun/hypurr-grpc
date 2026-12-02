@@ -35,9 +35,9 @@ message LeaderboardRequest {
 // The population ranked. Room for a future SUBSCRIBED scope.
 enum LeaderboardScope {
   LEADERBOARD_SCOPE_UNSPECIFIED = 0;
-  LEADERBOARD_SCOPE_GLOBAL = 1;    // Everyone.
-  LEADERBOARD_SCOPE_FOLLOWING = 2; // The viewer and people they follow.
-  LEADERBOARD_SCOPE_FRIENDS = 3;   // The viewer and mutual follows.
+  LEADERBOARD_SCOPE_GLOBAL = 1;    // Every public profile.
+  LEADERBOARD_SCOPE_FOLLOWING = 2; // The viewer and accepted follows.
+  LEADERBOARD_SCOPE_FRIENDS = 3;   // The viewer and mutual accepted follows.
 }
 
 enum LeaderboardPeriod {
@@ -88,4 +88,6 @@ enum LeaderboardUnrankedReason {
   LEADERBOARD_UNRANKED_REASON_NO_TRADES = 1;
   // The viewer turned off "Appear on leaderboards" in Feed settings.
   LEADERBOARD_UNRANKED_REASON_HIDDEN_BY_USER = 2;
+  // The viewer's profile is private, so it is not ranked globally.
+  LEADERBOARD_UNRANKED_REASON_PRIVATE_PROFILE = 3;
 }

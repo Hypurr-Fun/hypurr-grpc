@@ -68,28 +68,29 @@ export interface TraderProfileResponse {
      */
     stats?: TraderStats;
     /**
-     * All-time, spot and perp, by realized PnL, largest first. At most 3.
-     * Empty when none. wallet_id is empty for another trader.
+     * At most 3 all-time closed positions by realized PnL; wallet_id is empty for another trader.
      *
      * @generated from protobuf field: repeated hypurr.ios.ClosedPosition top_trades = 8
      */
     topTrades: ClosedPosition[];
     /**
-     * Same as TraderPortfolioDashboard with mode ALL and portfolio_period ALL:
-     * the all-time chart and the last 30 closed positions (first Activity
-     * page). Empty points and positions before the first trade.
+     * All-time chart and last 30 closed positions (same as TraderPortfolioDashboard ALL/ALL).
      *
      * @generated from protobuf field: hypurr.ios.PortfolioDashboardResponse dashboard = 9
      */
     dashboard?: PortfolioDashboardResponse;
     /**
-     * Same as TraderPosts with no filters, sort NEWEST and no page_token:
-     * the first Posts page, including pinned_post. Continue with TraderPosts
-     * and posts.next_page_token.
+     * First newest posts page including pinned_post; continue with TraderPosts.
      *
      * @generated from protobuf field: hypurr.ios.TraderPostsResponse posts = 10
      */
     posts?: TraderPostsResponse;
+    /**
+     * True when private and not owner or accepted follower; only user, bio, hero_image_url, x_account, and social are set.
+     *
+     * @generated from protobuf field: bool locked = 11
+     */
+    locked: boolean;
 }
 /**
  * A linked X account is a verified one.
@@ -115,7 +116,7 @@ export interface TraderSocialSummary {
      */
     followersCount: number;
     /**
-     * Both fields are false on the viewer's own profile.
+     * Both statuses are NONE on the viewer's own profile.
      *
      * @generated from protobuf field: hypurr.ios.ViewerRelationship relationship = 3
      */
@@ -155,9 +156,8 @@ export interface TraderStats {
     tradingSince: string; // RFC3339 UTC time of the first trade.
 }
 /**
- * Same semantics as PortfolioDashboardRequest, for any trader's public
- * wallets. Returns PortfolioDashboardResponse: the chart for the period and
- * the last 30 closed positions (first Activity page).
+ * Same semantics as PortfolioDashboardRequest for any trader's public wallets.
+ * Returns the chart for the period and the last 30 closed positions.
  *
  * @generated from protobuf message hypurr.ios.TraderPortfolioDashboardRequest
  */
@@ -317,7 +317,8 @@ class TraderProfileResponse$Type extends MessageType<TraderProfileResponse> {
             { no: 7, name: "stats", kind: "message", T: () => TraderStats },
             { no: 8, name: "top_trades", kind: "message", repeat: 2 /*RepeatType.UNPACKED*/, T: () => ClosedPosition },
             { no: 9, name: "dashboard", kind: "message", T: () => PortfolioDashboardResponse },
-            { no: 10, name: "posts", kind: "message", T: () => TraderPostsResponse }
+            { no: 10, name: "posts", kind: "message", T: () => TraderPostsResponse },
+            { no: 11, name: "locked", kind: "scalar", T: 8 /*ScalarType.BOOL*/ }
         ]);
     }
     create(value?: PartialMessage<TraderProfileResponse>): TraderProfileResponse {
@@ -326,6 +327,7 @@ class TraderProfileResponse$Type extends MessageType<TraderProfileResponse> {
         message.heroImageUrl = "";
         message.topTenPercent = false;
         message.topTrades = [];
+        message.locked = false;
         if (value !== undefined)
             reflectionMergePartial<TraderProfileResponse>(this, message, value);
         return message;
@@ -364,6 +366,9 @@ class TraderProfileResponse$Type extends MessageType<TraderProfileResponse> {
                     break;
                 case /* hypurr.ios.TraderPostsResponse posts */ 10:
                     message.posts = TraderPostsResponse.internalBinaryRead(reader, reader.uint32(), options, message.posts);
+                    break;
+                case /* bool locked */ 11:
+                    message.locked = reader.bool();
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -407,6 +412,9 @@ class TraderProfileResponse$Type extends MessageType<TraderProfileResponse> {
         /* hypurr.ios.TraderPostsResponse posts = 10; */
         if (message.posts)
             TraderPostsResponse.internalBinaryWrite(message.posts, writer.tag(10, WireType.LengthDelimited).fork(), options).join();
+        /* bool locked = 11; */
+        if (message.locked !== false)
+            writer.tag(11, WireType.Varint).bool(message.locked);
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);

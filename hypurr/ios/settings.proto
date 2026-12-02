@@ -65,6 +65,8 @@ message SettingsFriendsAndFeedNotifications {
   bool new_follower = 3;
   bool likes_on_my_post = 4;
   bool milestones = 5;
+  bool follow_requests = 6;         // Someone asks to follow the viewer's private profile.
+  bool follow_request_accepted = 7; // A private profile accepts the viewer's request.
 }
 message SettingsFeed {
   bool share_trades = 1;
@@ -123,6 +125,8 @@ message SettingsFriendsAndFeedNotificationsPatch {
   optional bool new_follower = 3;
   optional bool likes_on_my_post = 4;
   optional bool milestones = 5;
+  optional bool follow_requests = 6;
+  optional bool follow_request_accepted = 7;
 }
 message SettingsFeedPatch {
   optional bool share_trades = 1;
