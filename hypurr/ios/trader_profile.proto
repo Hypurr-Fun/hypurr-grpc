@@ -40,6 +40,8 @@ message TraderProfileResponse {
   bool locked = 11;
   // True when either user blocked the other; only user and blocked are set.
   bool blocked = 12;
+  // True when this profile is private, including for its owner and accepted followers.
+  bool is_private = 13;
 }
 
 // A linked X account is a verified one.

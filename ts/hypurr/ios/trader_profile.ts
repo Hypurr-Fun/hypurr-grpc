@@ -97,6 +97,12 @@ export interface TraderProfileResponse {
      * @generated from protobuf field: bool blocked = 12
      */
     blocked: boolean;
+    /**
+     * True when this profile is private, including for its owner and accepted followers.
+     *
+     * @generated from protobuf field: bool is_private = 13
+     */
+    isPrivate: boolean;
 }
 /**
  * A linked X account is a verified one.
@@ -325,7 +331,8 @@ class TraderProfileResponse$Type extends MessageType<TraderProfileResponse> {
             { no: 9, name: "dashboard", kind: "message", T: () => PortfolioDashboardResponse },
             { no: 10, name: "posts", kind: "message", T: () => TraderPostsResponse },
             { no: 11, name: "locked", kind: "scalar", T: 8 /*ScalarType.BOOL*/ },
-            { no: 12, name: "blocked", kind: "scalar", T: 8 /*ScalarType.BOOL*/ }
+            { no: 12, name: "blocked", kind: "scalar", T: 8 /*ScalarType.BOOL*/ },
+            { no: 13, name: "is_private", kind: "scalar", T: 8 /*ScalarType.BOOL*/ }
         ]);
     }
     create(value?: PartialMessage<TraderProfileResponse>): TraderProfileResponse {
@@ -336,6 +343,7 @@ class TraderProfileResponse$Type extends MessageType<TraderProfileResponse> {
         message.topTrades = [];
         message.locked = false;
         message.blocked = false;
+        message.isPrivate = false;
         if (value !== undefined)
             reflectionMergePartial<TraderProfileResponse>(this, message, value);
         return message;
@@ -380,6 +388,9 @@ class TraderProfileResponse$Type extends MessageType<TraderProfileResponse> {
                     break;
                 case /* bool blocked */ 12:
                     message.blocked = reader.bool();
+                    break;
+                case /* bool is_private */ 13:
+                    message.isPrivate = reader.bool();
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -429,6 +440,9 @@ class TraderProfileResponse$Type extends MessageType<TraderProfileResponse> {
         /* bool blocked = 12; */
         if (message.blocked !== false)
             writer.tag(12, WireType.Varint).bool(message.blocked);
+        /* bool is_private = 13; */
+        if (message.isPrivate !== false)
+            writer.tag(13, WireType.Varint).bool(message.isPrivate);
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
