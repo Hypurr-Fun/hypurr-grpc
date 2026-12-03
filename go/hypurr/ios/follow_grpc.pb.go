@@ -26,6 +26,8 @@ const (
 	FollowService_FollowRequests_FullMethodName       = "/hypurr.ios.FollowService/FollowRequests"
 	FollowService_RespondFollowRequest_FullMethodName = "/hypurr.ios.FollowService/RespondFollowRequest"
 	FollowService_RemoveFollower_FullMethodName       = "/hypurr.ios.FollowService/RemoveFollower"
+	FollowService_FriendsDashboard_FullMethodName     = "/hypurr.ios.FollowService/FriendsDashboard"
+	FollowService_FollowsYou_FullMethodName           = "/hypurr.ios.FollowService/FollowsYou"
 )
 
 // FollowServiceClient is the client API for FollowService service.
@@ -43,6 +45,8 @@ type FollowServiceClient interface {
 	FollowRequests(ctx context.Context, in *FollowRequestsRequest, opts ...grpc.CallOption) (*FollowListResponse, error)
 	RespondFollowRequest(ctx context.Context, in *RespondFollowRequestRequest, opts ...grpc.CallOption) (*RelationshipResponse, error)
 	RemoveFollower(ctx context.Context, in *RemoveFollowerRequest, opts ...grpc.CallOption) (*RelationshipResponse, error)
+	FriendsDashboard(ctx context.Context, in *FriendsDashboardRequest, opts ...grpc.CallOption) (*FriendsDashboardResponse, error)
+	FollowsYou(ctx context.Context, in *FollowsYouRequest, opts ...grpc.CallOption) (*FollowListResponse, error)
 }
 
 type followServiceClient struct {
@@ -123,6 +127,26 @@ func (c *followServiceClient) RemoveFollower(ctx context.Context, in *RemoveFoll
 	return out, nil
 }
 
+func (c *followServiceClient) FriendsDashboard(ctx context.Context, in *FriendsDashboardRequest, opts ...grpc.CallOption) (*FriendsDashboardResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FriendsDashboardResponse)
+	err := c.cc.Invoke(ctx, FollowService_FriendsDashboard_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *followServiceClient) FollowsYou(ctx context.Context, in *FollowsYouRequest, opts ...grpc.CallOption) (*FollowListResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FollowListResponse)
+	err := c.cc.Invoke(ctx, FollowService_FollowsYou_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // FollowServiceServer is the server API for FollowService service.
 // All implementations must embed UnimplementedFollowServiceServer
 // for forward compatibility
@@ -138,6 +162,8 @@ type FollowServiceServer interface {
 	FollowRequests(context.Context, *FollowRequestsRequest) (*FollowListResponse, error)
 	RespondFollowRequest(context.Context, *RespondFollowRequestRequest) (*RelationshipResponse, error)
 	RemoveFollower(context.Context, *RemoveFollowerRequest) (*RelationshipResponse, error)
+	FriendsDashboard(context.Context, *FriendsDashboardRequest) (*FriendsDashboardResponse, error)
+	FollowsYou(context.Context, *FollowsYouRequest) (*FollowListResponse, error)
 	mustEmbedUnimplementedFollowServiceServer()
 }
 
@@ -165,6 +191,12 @@ func (UnimplementedFollowServiceServer) RespondFollowRequest(context.Context, *R
 }
 func (UnimplementedFollowServiceServer) RemoveFollower(context.Context, *RemoveFollowerRequest) (*RelationshipResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RemoveFollower not implemented")
+}
+func (UnimplementedFollowServiceServer) FriendsDashboard(context.Context, *FriendsDashboardRequest) (*FriendsDashboardResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FriendsDashboard not implemented")
+}
+func (UnimplementedFollowServiceServer) FollowsYou(context.Context, *FollowsYouRequest) (*FollowListResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FollowsYou not implemented")
 }
 func (UnimplementedFollowServiceServer) mustEmbedUnimplementedFollowServiceServer() {}
 
@@ -305,6 +337,42 @@ func _FollowService_RemoveFollower_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _FollowService_FriendsDashboard_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FriendsDashboardRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FollowServiceServer).FriendsDashboard(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FollowService_FriendsDashboard_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FollowServiceServer).FriendsDashboard(ctx, req.(*FriendsDashboardRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FollowService_FollowsYou_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FollowsYouRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FollowServiceServer).FollowsYou(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FollowService_FollowsYou_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FollowServiceServer).FollowsYou(ctx, req.(*FollowsYouRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // FollowService_ServiceDesc is the grpc.ServiceDesc for FollowService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -339,6 +407,14 @@ var FollowService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RemoveFollower",
 			Handler:    _FollowService_RemoveFollower_Handler,
+		},
+		{
+			MethodName: "FriendsDashboard",
+			Handler:    _FollowService_FriendsDashboard_Handler,
+		},
+		{
+			MethodName: "FollowsYou",
+			Handler:    _FollowService_FollowsYou_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

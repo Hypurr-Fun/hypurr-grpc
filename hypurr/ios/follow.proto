@@ -15,6 +15,8 @@ service FollowService {
   rpc FollowRequests(FollowRequestsRequest) returns (FollowListResponse);
   rpc RespondFollowRequest(RespondFollowRequestRequest) returns (RelationshipResponse);
   rpc RemoveFollower(RemoveFollowerRequest) returns (RelationshipResponse);
+  rpc FriendsDashboard(FriendsDashboardRequest) returns (FriendsDashboardResponse);
+  rpc FollowsYou(FollowsYouRequest) returns (FollowListResponse);
 }
 
 // Following an already followed user succeeds without changing the follow.
@@ -71,6 +73,22 @@ message RespondFollowRequestRequest {
 // Removes one of the viewer's accepted followers. Succeeds when the user does not follow the viewer.
 message RemoveFollowerRequest {
   int64 user_id = 1; // A positive canonical HFUN user ID.
+}
+
+// Always the authenticated viewer.
+message FriendsDashboardRequest {}
+
+message FriendsDashboardResponse {
+  // First 4 "Follows you" rows, total_count for all of them, and a token for FollowsYou.
+  FollowListResponse follows_you = 1;
+  // Every mutual accepted follow of the viewer, newest friendship first, user ID breaks ties.
+  repeated HfunUser friends = 2;
+}
+
+// Accepted followers the viewer does not follow back (NONE or REQUESTED), newest first.
+message FollowsYouRequest {
+  // Empty means the first page. The server returns at most 50 users.
+  string page_token = 1;
 }
 
 message FollowListResponse {

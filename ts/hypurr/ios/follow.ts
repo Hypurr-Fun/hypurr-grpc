@@ -138,6 +138,43 @@ export interface RemoveFollowerRequest {
     userId: number; // A positive canonical HFUN user ID.
 }
 /**
+ * Always the authenticated viewer.
+ *
+ * @generated from protobuf message hypurr.ios.FriendsDashboardRequest
+ */
+export interface FriendsDashboardRequest {
+}
+/**
+ * @generated from protobuf message hypurr.ios.FriendsDashboardResponse
+ */
+export interface FriendsDashboardResponse {
+    /**
+     * First 4 "Follows you" rows, total_count for all of them, and a token for FollowsYou.
+     *
+     * @generated from protobuf field: hypurr.ios.FollowListResponse follows_you = 1
+     */
+    followsYou?: FollowListResponse;
+    /**
+     * Every mutual accepted follow of the viewer, newest friendship first, user ID breaks ties.
+     *
+     * @generated from protobuf field: repeated hypurr.ios.HfunUser friends = 2
+     */
+    friends: HfunUser[];
+}
+/**
+ * Accepted followers the viewer does not follow back (NONE or REQUESTED), newest first.
+ *
+ * @generated from protobuf message hypurr.ios.FollowsYouRequest
+ */
+export interface FollowsYouRequest {
+    /**
+     * Empty means the first page. The server returns at most 50 users.
+     *
+     * @generated from protobuf field: string page_token = 1
+     */
+    pageToken: string;
+}
+/**
  * @generated from protobuf message hypurr.ios.FollowListResponse
  */
 export interface FollowListResponse {
@@ -588,6 +625,145 @@ class RemoveFollowerRequest$Type extends MessageType<RemoveFollowerRequest> {
  */
 export const RemoveFollowerRequest = new RemoveFollowerRequest$Type();
 // @generated message type with reflection information, may provide speed optimized methods
+class FriendsDashboardRequest$Type extends MessageType<FriendsDashboardRequest> {
+    constructor() {
+        super("hypurr.ios.FriendsDashboardRequest", []);
+    }
+    create(value?: PartialMessage<FriendsDashboardRequest>): FriendsDashboardRequest {
+        const message = globalThis.Object.create((this.messagePrototype!));
+        if (value !== undefined)
+            reflectionMergePartial<FriendsDashboardRequest>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: FriendsDashboardRequest): FriendsDashboardRequest {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: FriendsDashboardRequest, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message hypurr.ios.FriendsDashboardRequest
+ */
+export const FriendsDashboardRequest = new FriendsDashboardRequest$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class FriendsDashboardResponse$Type extends MessageType<FriendsDashboardResponse> {
+    constructor() {
+        super("hypurr.ios.FriendsDashboardResponse", [
+            { no: 1, name: "follows_you", kind: "message", T: () => FollowListResponse },
+            { no: 2, name: "friends", kind: "message", repeat: 2 /*RepeatType.UNPACKED*/, T: () => HfunUser }
+        ]);
+    }
+    create(value?: PartialMessage<FriendsDashboardResponse>): FriendsDashboardResponse {
+        const message = globalThis.Object.create((this.messagePrototype!));
+        message.friends = [];
+        if (value !== undefined)
+            reflectionMergePartial<FriendsDashboardResponse>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: FriendsDashboardResponse): FriendsDashboardResponse {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* hypurr.ios.FollowListResponse follows_you */ 1:
+                    message.followsYou = FollowListResponse.internalBinaryRead(reader, reader.uint32(), options, message.followsYou);
+                    break;
+                case /* repeated hypurr.ios.HfunUser friends */ 2:
+                    message.friends.push(HfunUser.internalBinaryRead(reader, reader.uint32(), options));
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: FriendsDashboardResponse, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* hypurr.ios.FollowListResponse follows_you = 1; */
+        if (message.followsYou)
+            FollowListResponse.internalBinaryWrite(message.followsYou, writer.tag(1, WireType.LengthDelimited).fork(), options).join();
+        /* repeated hypurr.ios.HfunUser friends = 2; */
+        for (let i = 0; i < message.friends.length; i++)
+            HfunUser.internalBinaryWrite(message.friends[i], writer.tag(2, WireType.LengthDelimited).fork(), options).join();
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message hypurr.ios.FriendsDashboardResponse
+ */
+export const FriendsDashboardResponse = new FriendsDashboardResponse$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class FollowsYouRequest$Type extends MessageType<FollowsYouRequest> {
+    constructor() {
+        super("hypurr.ios.FollowsYouRequest", [
+            { no: 1, name: "page_token", kind: "scalar", T: 9 /*ScalarType.STRING*/ }
+        ]);
+    }
+    create(value?: PartialMessage<FollowsYouRequest>): FollowsYouRequest {
+        const message = globalThis.Object.create((this.messagePrototype!));
+        message.pageToken = "";
+        if (value !== undefined)
+            reflectionMergePartial<FollowsYouRequest>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: FollowsYouRequest): FollowsYouRequest {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* string page_token */ 1:
+                    message.pageToken = reader.string();
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: FollowsYouRequest, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* string page_token = 1; */
+        if (message.pageToken !== "")
+            writer.tag(1, WireType.LengthDelimited).string(message.pageToken);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message hypurr.ios.FollowsYouRequest
+ */
+export const FollowsYouRequest = new FollowsYouRequest$Type();
+// @generated message type with reflection information, may provide speed optimized methods
 class FollowListResponse$Type extends MessageType<FollowListResponse> {
     constructor() {
         super("hypurr.ios.FollowListResponse", [
@@ -720,5 +896,7 @@ export const FollowService = new ServiceType("hypurr.ios.FollowService", [
     { name: "Following", options: {}, I: FollowingRequest, O: FollowListResponse },
     { name: "FollowRequests", options: {}, I: FollowRequestsRequest, O: FollowListResponse },
     { name: "RespondFollowRequest", options: {}, I: RespondFollowRequestRequest, O: RelationshipResponse },
-    { name: "RemoveFollower", options: {}, I: RemoveFollowerRequest, O: RelationshipResponse }
+    { name: "RemoveFollower", options: {}, I: RemoveFollowerRequest, O: RelationshipResponse },
+    { name: "FriendsDashboard", options: {}, I: FriendsDashboardRequest, O: FriendsDashboardResponse },
+    { name: "FollowsYou", options: {}, I: FollowsYouRequest, O: FollowListResponse }
 ]);

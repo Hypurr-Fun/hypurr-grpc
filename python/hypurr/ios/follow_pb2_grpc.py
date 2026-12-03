@@ -72,6 +72,16 @@ class FollowServiceStub:
                 request_serializer=hypurr_dot_ios_dot_follow__pb2.RemoveFollowerRequest.SerializeToString,
                 response_deserializer=hypurr_dot_ios_dot_follow__pb2.RelationshipResponse.FromString,
                 _registered_method=True)
+        self.FriendsDashboard = channel.unary_unary(
+                '/hypurr.ios.FollowService/FriendsDashboard',
+                request_serializer=hypurr_dot_ios_dot_follow__pb2.FriendsDashboardRequest.SerializeToString,
+                response_deserializer=hypurr_dot_ios_dot_follow__pb2.FriendsDashboardResponse.FromString,
+                _registered_method=True)
+        self.FollowsYou = channel.unary_unary(
+                '/hypurr.ios.FollowService/FollowsYou',
+                request_serializer=hypurr_dot_ios_dot_follow__pb2.FollowsYouRequest.SerializeToString,
+                response_deserializer=hypurr_dot_ios_dot_follow__pb2.FollowListResponse.FromString,
+                _registered_method=True)
 
 
 class FollowServiceServicer:
@@ -122,6 +132,18 @@ class FollowServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def FriendsDashboard(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def FollowsYou(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_FollowServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -159,6 +181,16 @@ def add_FollowServiceServicer_to_server(servicer, server):
                     servicer.RemoveFollower,
                     request_deserializer=hypurr_dot_ios_dot_follow__pb2.RemoveFollowerRequest.FromString,
                     response_serializer=hypurr_dot_ios_dot_follow__pb2.RelationshipResponse.SerializeToString,
+            ),
+            'FriendsDashboard': grpc.unary_unary_rpc_method_handler(
+                    servicer.FriendsDashboard,
+                    request_deserializer=hypurr_dot_ios_dot_follow__pb2.FriendsDashboardRequest.FromString,
+                    response_serializer=hypurr_dot_ios_dot_follow__pb2.FriendsDashboardResponse.SerializeToString,
+            ),
+            'FollowsYou': grpc.unary_unary_rpc_method_handler(
+                    servicer.FollowsYou,
+                    request_deserializer=hypurr_dot_ios_dot_follow__pb2.FollowsYouRequest.FromString,
+                    response_serializer=hypurr_dot_ios_dot_follow__pb2.FollowListResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -353,6 +385,60 @@ class FollowService:
             '/hypurr.ios.FollowService/RemoveFollower',
             hypurr_dot_ios_dot_follow__pb2.RemoveFollowerRequest.SerializeToString,
             hypurr_dot_ios_dot_follow__pb2.RelationshipResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def FriendsDashboard(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/hypurr.ios.FollowService/FriendsDashboard',
+            hypurr_dot_ios_dot_follow__pb2.FriendsDashboardRequest.SerializeToString,
+            hypurr_dot_ios_dot_follow__pb2.FriendsDashboardResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def FollowsYou(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/hypurr.ios.FollowService/FollowsYou',
+            hypurr_dot_ios_dot_follow__pb2.FollowsYouRequest.SerializeToString,
+            hypurr_dot_ios_dot_follow__pb2.FollowListResponse.FromString,
             options,
             channel_credentials,
             insecure,

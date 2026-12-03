@@ -4,6 +4,9 @@
 import type { RpcTransport } from "@protobuf-ts/runtime-rpc";
 import type { ServiceInfo } from "@protobuf-ts/runtime-rpc";
 import { FollowService } from "./follow";
+import type { FollowsYouRequest } from "./follow";
+import type { FriendsDashboardResponse } from "./follow";
+import type { FriendsDashboardRequest } from "./follow";
 import type { RemoveFollowerRequest } from "./follow";
 import type { RespondFollowRequestRequest } from "./follow";
 import type { FollowRequestsRequest } from "./follow";
@@ -52,6 +55,14 @@ export interface IFollowServiceClient {
      * @generated from protobuf rpc: RemoveFollower
      */
     removeFollower(input: RemoveFollowerRequest, options?: RpcOptions): UnaryCall<RemoveFollowerRequest, RelationshipResponse>;
+    /**
+     * @generated from protobuf rpc: FriendsDashboard
+     */
+    friendsDashboard(input: FriendsDashboardRequest, options?: RpcOptions): UnaryCall<FriendsDashboardRequest, FriendsDashboardResponse>;
+    /**
+     * @generated from protobuf rpc: FollowsYou
+     */
+    followsYou(input: FollowsYouRequest, options?: RpcOptions): UnaryCall<FollowsYouRequest, FollowListResponse>;
 }
 /**
  * Requires user:read for lists and settings:write for mutations.
@@ -114,5 +125,19 @@ export class FollowServiceClient implements IFollowServiceClient, ServiceInfo {
     removeFollower(input: RemoveFollowerRequest, options?: RpcOptions): UnaryCall<RemoveFollowerRequest, RelationshipResponse> {
         const method = this.methods[6], opt = this._transport.mergeOptions(options);
         return stackIntercept<RemoveFollowerRequest, RelationshipResponse>("unary", this._transport, method, opt, input);
+    }
+    /**
+     * @generated from protobuf rpc: FriendsDashboard
+     */
+    friendsDashboard(input: FriendsDashboardRequest, options?: RpcOptions): UnaryCall<FriendsDashboardRequest, FriendsDashboardResponse> {
+        const method = this.methods[7], opt = this._transport.mergeOptions(options);
+        return stackIntercept<FriendsDashboardRequest, FriendsDashboardResponse>("unary", this._transport, method, opt, input);
+    }
+    /**
+     * @generated from protobuf rpc: FollowsYou
+     */
+    followsYou(input: FollowsYouRequest, options?: RpcOptions): UnaryCall<FollowsYouRequest, FollowListResponse> {
+        const method = this.methods[8], opt = this._transport.mergeOptions(options);
+        return stackIntercept<FollowsYouRequest, FollowListResponse>("unary", this._transport, method, opt, input);
     }
 }

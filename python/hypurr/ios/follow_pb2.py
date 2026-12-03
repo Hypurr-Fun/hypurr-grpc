@@ -25,7 +25,7 @@ _sym_db = _symbol_database.Default()
 from hypurr.ios import user_pb2 as hypurr_dot_ios_dot_user__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x17hypurr/ios/follow.proto\x12\nhypurr.ios\x1a\x15hypurr/ios/user.proto\" \n\rFollowRequest\x12\x0f\n\x07user_id\x18\x01 \x01(\x03\"\"\n\x0fUnfollowRequest\x12\x0f\n\x07user_id\x18\x01 \x01(\x03\"]\n\x14RelationshipResponse\x12\x0f\n\x07user_id\x18\x01 \x01(\x03\x12\x34\n\x0crelationship\x18\x02 \x01(\x0b\x32\x1e.hypurr.ios.ViewerRelationship\"H\n\x10\x46ollowersRequest\x12\x14\n\x07user_id\x18\x01 \x01(\x03H\x00\x88\x01\x01\x12\x12\n\npage_token\x18\x02 \x01(\tB\n\n\x08_user_id\"H\n\x10\x46ollowingRequest\x12\x14\n\x07user_id\x18\x01 \x01(\x03H\x00\x88\x01\x01\x12\x12\n\npage_token\x18\x02 \x01(\tB\n\n\x08_user_id\"+\n\x15\x46ollowRequestsRequest\x12\x12\n\npage_token\x18\x01 \x01(\t\">\n\x1bRespondFollowRequestRequest\x12\x0f\n\x07user_id\x18\x01 \x01(\x03\x12\x0e\n\x06\x61\x63\x63\x65pt\x18\x02 \x01(\x08\"(\n\x15RemoveFollowerRequest\x12\x0f\n\x07user_id\x18\x01 \x01(\x03\"l\n\x12\x46ollowListResponse\x12(\n\x05users\x18\x01 \x03(\x0b\x32\x19.hypurr.ios.FollowListRow\x12\x13\n\x0btotal_count\x18\x02 \x01(\x05\x12\x17\n\x0fnext_page_token\x18\x03 \x01(\t\"\xa3\x01\n\rFollowListRow\x12\"\n\x04user\x18\x01 \x01(\x0b\x32\x14.hypurr.ios.HfunUser\x12\x34\n\x0crelationship\x18\x02 \x01(\x0b\x32\x1e.hypurr.ios.ViewerRelationship\x12\x38\n\x0emutual_friends\x18\x03 \x01(\x0b\x32 .hypurr.ios.MutualFriendsSummary2\xc6\x04\n\rFollowService\x12\x45\n\x06\x46ollow\x12\x19.hypurr.ios.FollowRequest\x1a .hypurr.ios.RelationshipResponse\x12I\n\x08Unfollow\x12\x1b.hypurr.ios.UnfollowRequest\x1a .hypurr.ios.RelationshipResponse\x12I\n\tFollowers\x12\x1c.hypurr.ios.FollowersRequest\x1a\x1e.hypurr.ios.FollowListResponse\x12I\n\tFollowing\x12\x1c.hypurr.ios.FollowingRequest\x1a\x1e.hypurr.ios.FollowListResponse\x12S\n\x0e\x46ollowRequests\x12!.hypurr.ios.FollowRequestsRequest\x1a\x1e.hypurr.ios.FollowListResponse\x12\x61\n\x14RespondFollowRequest\x12\'.hypurr.ios.RespondFollowRequestRequest\x1a .hypurr.ios.RelationshipResponse\x12U\n\x0eRemoveFollower\x12!.hypurr.ios.RemoveFollowerRequest\x1a .hypurr.ios.RelationshipResponseB1Z/gitlab.com/hypurr/hypurr-grpc/go/hypurr/ios;iosb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x17hypurr/ios/follow.proto\x12\nhypurr.ios\x1a\x15hypurr/ios/user.proto\" \n\rFollowRequest\x12\x0f\n\x07user_id\x18\x01 \x01(\x03\"\"\n\x0fUnfollowRequest\x12\x0f\n\x07user_id\x18\x01 \x01(\x03\"]\n\x14RelationshipResponse\x12\x0f\n\x07user_id\x18\x01 \x01(\x03\x12\x34\n\x0crelationship\x18\x02 \x01(\x0b\x32\x1e.hypurr.ios.ViewerRelationship\"H\n\x10\x46ollowersRequest\x12\x14\n\x07user_id\x18\x01 \x01(\x03H\x00\x88\x01\x01\x12\x12\n\npage_token\x18\x02 \x01(\tB\n\n\x08_user_id\"H\n\x10\x46ollowingRequest\x12\x14\n\x07user_id\x18\x01 \x01(\x03H\x00\x88\x01\x01\x12\x12\n\npage_token\x18\x02 \x01(\tB\n\n\x08_user_id\"+\n\x15\x46ollowRequestsRequest\x12\x12\n\npage_token\x18\x01 \x01(\t\">\n\x1bRespondFollowRequestRequest\x12\x0f\n\x07user_id\x18\x01 \x01(\x03\x12\x0e\n\x06\x61\x63\x63\x65pt\x18\x02 \x01(\x08\"(\n\x15RemoveFollowerRequest\x12\x0f\n\x07user_id\x18\x01 \x01(\x03\"\x19\n\x17\x46riendsDashboardRequest\"v\n\x18\x46riendsDashboardResponse\x12\x33\n\x0b\x66ollows_you\x18\x01 \x01(\x0b\x32\x1e.hypurr.ios.FollowListResponse\x12%\n\x07\x66riends\x18\x02 \x03(\x0b\x32\x14.hypurr.ios.HfunUser\"\'\n\x11\x46ollowsYouRequest\x12\x12\n\npage_token\x18\x01 \x01(\t\"l\n\x12\x46ollowListResponse\x12(\n\x05users\x18\x01 \x03(\x0b\x32\x19.hypurr.ios.FollowListRow\x12\x13\n\x0btotal_count\x18\x02 \x01(\x05\x12\x17\n\x0fnext_page_token\x18\x03 \x01(\t\"\xa3\x01\n\rFollowListRow\x12\"\n\x04user\x18\x01 \x01(\x0b\x32\x14.hypurr.ios.HfunUser\x12\x34\n\x0crelationship\x18\x02 \x01(\x0b\x32\x1e.hypurr.ios.ViewerRelationship\x12\x38\n\x0emutual_friends\x18\x03 \x01(\x0b\x32 .hypurr.ios.MutualFriendsSummary2\xf2\x05\n\rFollowService\x12\x45\n\x06\x46ollow\x12\x19.hypurr.ios.FollowRequest\x1a .hypurr.ios.RelationshipResponse\x12I\n\x08Unfollow\x12\x1b.hypurr.ios.UnfollowRequest\x1a .hypurr.ios.RelationshipResponse\x12I\n\tFollowers\x12\x1c.hypurr.ios.FollowersRequest\x1a\x1e.hypurr.ios.FollowListResponse\x12I\n\tFollowing\x12\x1c.hypurr.ios.FollowingRequest\x1a\x1e.hypurr.ios.FollowListResponse\x12S\n\x0e\x46ollowRequests\x12!.hypurr.ios.FollowRequestsRequest\x1a\x1e.hypurr.ios.FollowListResponse\x12\x61\n\x14RespondFollowRequest\x12\'.hypurr.ios.RespondFollowRequestRequest\x1a .hypurr.ios.RelationshipResponse\x12U\n\x0eRemoveFollower\x12!.hypurr.ios.RemoveFollowerRequest\x1a .hypurr.ios.RelationshipResponse\x12]\n\x10\x46riendsDashboard\x12#.hypurr.ios.FriendsDashboardRequest\x1a$.hypurr.ios.FriendsDashboardResponse\x12K\n\nFollowsYou\x12\x1d.hypurr.ios.FollowsYouRequest\x1a\x1e.hypurr.ios.FollowListResponseB1Z/gitlab.com/hypurr/hypurr-grpc/go/hypurr/ios;iosb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -49,10 +49,16 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_RESPONDFOLLOWREQUESTREQUEST']._serialized_end=482
   _globals['_REMOVEFOLLOWERREQUEST']._serialized_start=484
   _globals['_REMOVEFOLLOWERREQUEST']._serialized_end=524
-  _globals['_FOLLOWLISTRESPONSE']._serialized_start=526
-  _globals['_FOLLOWLISTRESPONSE']._serialized_end=634
-  _globals['_FOLLOWLISTROW']._serialized_start=637
-  _globals['_FOLLOWLISTROW']._serialized_end=800
-  _globals['_FOLLOWSERVICE']._serialized_start=803
-  _globals['_FOLLOWSERVICE']._serialized_end=1385
+  _globals['_FRIENDSDASHBOARDREQUEST']._serialized_start=526
+  _globals['_FRIENDSDASHBOARDREQUEST']._serialized_end=551
+  _globals['_FRIENDSDASHBOARDRESPONSE']._serialized_start=553
+  _globals['_FRIENDSDASHBOARDRESPONSE']._serialized_end=671
+  _globals['_FOLLOWSYOUREQUEST']._serialized_start=673
+  _globals['_FOLLOWSYOUREQUEST']._serialized_end=712
+  _globals['_FOLLOWLISTRESPONSE']._serialized_start=714
+  _globals['_FOLLOWLISTRESPONSE']._serialized_end=822
+  _globals['_FOLLOWLISTROW']._serialized_start=825
+  _globals['_FOLLOWLISTROW']._serialized_end=988
+  _globals['_FOLLOWSERVICE']._serialized_start=991
+  _globals['_FOLLOWSERVICE']._serialized_end=1745
 # @@protoc_insertion_point(module_scope)
