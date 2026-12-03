@@ -360,6 +360,18 @@ export interface KmsSessionInfo {
      * @generated from protobuf field: int64 trusted_at = 9
      */
     trustedAt: number;
+    /**
+     * Approximate location of the device's last login, from its IP address.
+     * Set by the bot, not attested by the KMS: display only. Empty when
+     * unknown, and for a device with no live session.
+     *
+     * @generated from protobuf field: string device_city = 10
+     */
+    deviceCity: string;
+    /**
+     * @generated from protobuf field: string device_country = 11
+     */
+    deviceCountry: string; // ISO 3166-1 alpha-2 code, e.g. "FR"
 }
 /**
  * @generated from protobuf message hypurr.KmsFactorResetStatus
@@ -1835,7 +1847,9 @@ class KmsSessionInfo$Type extends MessageType<KmsSessionInfo> {
             { no: 6, name: "refreshed_at", kind: "scalar", T: 3 /*ScalarType.INT64*/, L: 2 /*LongType.NUMBER*/ },
             { no: 7, name: "expires_at", kind: "scalar", T: 3 /*ScalarType.INT64*/, L: 2 /*LongType.NUMBER*/ },
             { no: 8, name: "trusted", kind: "scalar", T: 8 /*ScalarType.BOOL*/ },
-            { no: 9, name: "trusted_at", kind: "scalar", T: 3 /*ScalarType.INT64*/, L: 2 /*LongType.NUMBER*/ }
+            { no: 9, name: "trusted_at", kind: "scalar", T: 3 /*ScalarType.INT64*/, L: 2 /*LongType.NUMBER*/ },
+            { no: 10, name: "device_city", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
+            { no: 11, name: "device_country", kind: "scalar", T: 9 /*ScalarType.STRING*/ }
         ]);
     }
     create(value?: PartialMessage<KmsSessionInfo>): KmsSessionInfo {
@@ -1849,6 +1863,8 @@ class KmsSessionInfo$Type extends MessageType<KmsSessionInfo> {
         message.expiresAt = 0;
         message.trusted = false;
         message.trustedAt = 0;
+        message.deviceCity = "";
+        message.deviceCountry = "";
         if (value !== undefined)
             reflectionMergePartial<KmsSessionInfo>(this, message, value);
         return message;
@@ -1884,6 +1900,12 @@ class KmsSessionInfo$Type extends MessageType<KmsSessionInfo> {
                     break;
                 case /* int64 trusted_at */ 9:
                     message.trustedAt = reader.int64().toNumber();
+                    break;
+                case /* string device_city */ 10:
+                    message.deviceCity = reader.string();
+                    break;
+                case /* string device_country */ 11:
+                    message.deviceCountry = reader.string();
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -1924,6 +1946,12 @@ class KmsSessionInfo$Type extends MessageType<KmsSessionInfo> {
         /* int64 trusted_at = 9; */
         if (message.trustedAt !== 0)
             writer.tag(9, WireType.Varint).int64(message.trustedAt);
+        /* string device_city = 10; */
+        if (message.deviceCity !== "")
+            writer.tag(10, WireType.LengthDelimited).string(message.deviceCity);
+        /* string device_country = 11; */
+        if (message.deviceCountry !== "")
+            writer.tag(11, WireType.LengthDelimited).string(message.deviceCountry);
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
