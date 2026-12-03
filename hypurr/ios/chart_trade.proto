@@ -1,0 +1,33 @@
+syntax = "proto3";
+package hypurr.ios;
+option go_package = "gitlab.com/hypurr/hypurr-grpc/go/hypurr/ios;ios";
+
+import "hypurr/ios/instrument.proto";
+
+// One order's execution, shown as an avatar on a price chart.
+// The user comes from the message that holds the list.
+message ChartTrade {
+  string id = 1;            // Stable and unique within a response.
+  uint64 market_id = 2;     // The market the order executed on.
+  string occurred_at = 3;   // RFC3339 UTC time of the order's first fill.
+  TradeSide side = 4;       // Fill direction. Drives the avatar border.
+  string size_decimal = 5;  // Base asset quantity (spot) or contracts (perp), summed over fills.
+  string price_decimal = 6; // Size-weighted average execution price, USD.
+  int64 value_cents = 7;    // Executed notional, absolute.
+  int64 fee_cents = 8;      // Summed fees, absolute.
+  oneof kind {
+    ChartSpotTrade spot = 10;
+    ChartPerpTrade perp = 11;
+  }
+}
+
+message ChartSpotTrade {}
+
+message ChartPerpTrade {
+  // Signed position in contracts before and after the order: positive is long, negative short, "0" flat.
+  string position_before_decimal = 1;
+  string position_after_decimal = 2;
+  int64 realized_pnl_cents = 3; // Signed, by the reducing part. Zero on open or increase.
+  int32 leverage = 4;           // Zero when historical leverage is unknown.
+  bool liquidation = 5;         // True for a forced close by the exchange.
+}

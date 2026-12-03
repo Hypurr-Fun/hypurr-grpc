@@ -116,6 +116,10 @@ export interface FeedPerpOpen {
      * @generated from protobuf field: int64 size_cents = 5
      */
     sizeCents: number;
+    /**
+     * @generated from protobuf field: hypurr.ios.FeedEngagement engagement = 6
+     */
+    engagement?: FeedEngagement;
 }
 /**
  * @generated from protobuf message hypurr.ios.FeedSpotTrade
@@ -139,6 +143,10 @@ export interface FeedSpotTrade {
      * @generated from protobuf field: int64 size_cents = 4
      */
     sizeCents: number;
+    /**
+     * @generated from protobuf field: hypurr.ios.FeedEngagement engagement = 5
+     */
+    engagement?: FeedEngagement;
 }
 /**
  * @generated from protobuf message hypurr.ios.FeedPerpClose
@@ -175,6 +183,10 @@ export interface FeedPerpClose {
      * @generated from protobuf field: optional double return_percent = 6
      */
     returnPercent?: number;
+    /**
+     * @generated from protobuf field: hypurr.ios.FeedEngagement engagement = 7
+     */
+    engagement?: FeedEngagement;
 }
 /**
  * @generated from protobuf message hypurr.ios.FeedLiquidation
@@ -211,6 +223,10 @@ export interface FeedLiquidation {
      * @generated from protobuf field: optional double return_percent = 6
      */
     returnPercent?: number;
+    /**
+     * @generated from protobuf field: hypurr.ios.FeedEngagement engagement = 7
+     */
+    engagement?: FeedEngagement;
 }
 /**
  * @generated from protobuf message hypurr.ios.FeedMilestone
@@ -242,6 +258,10 @@ export interface FeedMilestone {
     } | {
         oneofKind: undefined;
     };
+    /**
+     * @generated from protobuf field: hypurr.ios.FeedEngagement engagement = 4
+     */
+    engagement?: FeedEngagement;
 }
 /**
  * @generated from protobuf message hypurr.ios.AllTimeProfitMilestone
@@ -400,8 +420,6 @@ export interface FeedEngagement {
      */
     likeCount: number;
     /**
-     * TODO: always zero until comments exist (#44).
-     *
      * @generated from protobuf field: int32 comment_count = 2
      */
     commentCount: number;
@@ -621,7 +639,8 @@ class FeedPerpOpen$Type extends MessageType<FeedPerpOpen> {
             { no: 2, name: "direction", kind: "enum", T: () => ["hypurr.ios.PositionDirection", PositionDirection, "POSITION_DIRECTION_"] },
             { no: 3, name: "leverage", kind: "scalar", opt: true, T: 5 /*ScalarType.INT32*/ },
             { no: 4, name: "entry_price_decimal", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
-            { no: 5, name: "size_cents", kind: "scalar", T: 3 /*ScalarType.INT64*/, L: 2 /*LongType.NUMBER*/ }
+            { no: 5, name: "size_cents", kind: "scalar", T: 3 /*ScalarType.INT64*/, L: 2 /*LongType.NUMBER*/ },
+            { no: 6, name: "engagement", kind: "message", T: () => FeedEngagement }
         ]);
     }
     create(value?: PartialMessage<FeedPerpOpen>): FeedPerpOpen {
@@ -653,6 +672,9 @@ class FeedPerpOpen$Type extends MessageType<FeedPerpOpen> {
                 case /* int64 size_cents */ 5:
                     message.sizeCents = reader.int64().toNumber();
                     break;
+                case /* hypurr.ios.FeedEngagement engagement */ 6:
+                    message.engagement = FeedEngagement.internalBinaryRead(reader, reader.uint32(), options, message.engagement);
+                    break;
                 default:
                     let u = options.readUnknownField;
                     if (u === "throw")
@@ -680,6 +702,9 @@ class FeedPerpOpen$Type extends MessageType<FeedPerpOpen> {
         /* int64 size_cents = 5; */
         if (message.sizeCents !== 0)
             writer.tag(5, WireType.Varint).int64(message.sizeCents);
+        /* hypurr.ios.FeedEngagement engagement = 6; */
+        if (message.engagement)
+            FeedEngagement.internalBinaryWrite(message.engagement, writer.tag(6, WireType.LengthDelimited).fork(), options).join();
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
@@ -697,7 +722,8 @@ class FeedSpotTrade$Type extends MessageType<FeedSpotTrade> {
             { no: 1, name: "market", kind: "message", T: () => Market },
             { no: 2, name: "side", kind: "enum", T: () => ["hypurr.ios.TradeSide", TradeSide, "TRADE_SIDE_"] },
             { no: 3, name: "price_decimal", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
-            { no: 4, name: "size_cents", kind: "scalar", T: 3 /*ScalarType.INT64*/, L: 2 /*LongType.NUMBER*/ }
+            { no: 4, name: "size_cents", kind: "scalar", T: 3 /*ScalarType.INT64*/, L: 2 /*LongType.NUMBER*/ },
+            { no: 5, name: "engagement", kind: "message", T: () => FeedEngagement }
         ]);
     }
     create(value?: PartialMessage<FeedSpotTrade>): FeedSpotTrade {
@@ -726,6 +752,9 @@ class FeedSpotTrade$Type extends MessageType<FeedSpotTrade> {
                 case /* int64 size_cents */ 4:
                     message.sizeCents = reader.int64().toNumber();
                     break;
+                case /* hypurr.ios.FeedEngagement engagement */ 5:
+                    message.engagement = FeedEngagement.internalBinaryRead(reader, reader.uint32(), options, message.engagement);
+                    break;
                 default:
                     let u = options.readUnknownField;
                     if (u === "throw")
@@ -750,6 +779,9 @@ class FeedSpotTrade$Type extends MessageType<FeedSpotTrade> {
         /* int64 size_cents = 4; */
         if (message.sizeCents !== 0)
             writer.tag(4, WireType.Varint).int64(message.sizeCents);
+        /* hypurr.ios.FeedEngagement engagement = 5; */
+        if (message.engagement)
+            FeedEngagement.internalBinaryWrite(message.engagement, writer.tag(5, WireType.LengthDelimited).fork(), options).join();
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
@@ -769,7 +801,8 @@ class FeedPerpClose$Type extends MessageType<FeedPerpClose> {
             { no: 3, name: "leverage", kind: "scalar", opt: true, T: 5 /*ScalarType.INT32*/ },
             { no: 4, name: "exit_price_decimal", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
             { no: 5, name: "realized_pnl_cents", kind: "scalar", T: 3 /*ScalarType.INT64*/, L: 2 /*LongType.NUMBER*/ },
-            { no: 6, name: "return_percent", kind: "scalar", opt: true, T: 1 /*ScalarType.DOUBLE*/ }
+            { no: 6, name: "return_percent", kind: "scalar", opt: true, T: 1 /*ScalarType.DOUBLE*/ },
+            { no: 7, name: "engagement", kind: "message", T: () => FeedEngagement }
         ]);
     }
     create(value?: PartialMessage<FeedPerpClose>): FeedPerpClose {
@@ -804,6 +837,9 @@ class FeedPerpClose$Type extends MessageType<FeedPerpClose> {
                 case /* optional double return_percent */ 6:
                     message.returnPercent = reader.double();
                     break;
+                case /* hypurr.ios.FeedEngagement engagement */ 7:
+                    message.engagement = FeedEngagement.internalBinaryRead(reader, reader.uint32(), options, message.engagement);
+                    break;
                 default:
                     let u = options.readUnknownField;
                     if (u === "throw")
@@ -834,6 +870,9 @@ class FeedPerpClose$Type extends MessageType<FeedPerpClose> {
         /* optional double return_percent = 6; */
         if (message.returnPercent !== undefined)
             writer.tag(6, WireType.Bit64).double(message.returnPercent);
+        /* hypurr.ios.FeedEngagement engagement = 7; */
+        if (message.engagement)
+            FeedEngagement.internalBinaryWrite(message.engagement, writer.tag(7, WireType.LengthDelimited).fork(), options).join();
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
@@ -853,7 +892,8 @@ class FeedLiquidation$Type extends MessageType<FeedLiquidation> {
             { no: 3, name: "leverage", kind: "scalar", opt: true, T: 5 /*ScalarType.INT32*/ },
             { no: 4, name: "liquidation_price_decimal", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
             { no: 5, name: "realized_pnl_cents", kind: "scalar", T: 3 /*ScalarType.INT64*/, L: 2 /*LongType.NUMBER*/ },
-            { no: 6, name: "return_percent", kind: "scalar", opt: true, T: 1 /*ScalarType.DOUBLE*/ }
+            { no: 6, name: "return_percent", kind: "scalar", opt: true, T: 1 /*ScalarType.DOUBLE*/ },
+            { no: 7, name: "engagement", kind: "message", T: () => FeedEngagement }
         ]);
     }
     create(value?: PartialMessage<FeedLiquidation>): FeedLiquidation {
@@ -888,6 +928,9 @@ class FeedLiquidation$Type extends MessageType<FeedLiquidation> {
                 case /* optional double return_percent */ 6:
                     message.returnPercent = reader.double();
                     break;
+                case /* hypurr.ios.FeedEngagement engagement */ 7:
+                    message.engagement = FeedEngagement.internalBinaryRead(reader, reader.uint32(), options, message.engagement);
+                    break;
                 default:
                     let u = options.readUnknownField;
                     if (u === "throw")
@@ -918,6 +961,9 @@ class FeedLiquidation$Type extends MessageType<FeedLiquidation> {
         /* optional double return_percent = 6; */
         if (message.returnPercent !== undefined)
             writer.tag(6, WireType.Bit64).double(message.returnPercent);
+        /* hypurr.ios.FeedEngagement engagement = 7; */
+        if (message.engagement)
+            FeedEngagement.internalBinaryWrite(message.engagement, writer.tag(7, WireType.LengthDelimited).fork(), options).join();
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
@@ -934,7 +980,8 @@ class FeedMilestone$Type extends MessageType<FeedMilestone> {
         super("hypurr.ios.FeedMilestone", [
             { no: 1, name: "all_time_profit", kind: "message", oneof: "milestone", T: () => AllTimeProfitMilestone },
             { no: 2, name: "all_time_volume", kind: "message", oneof: "milestone", T: () => AllTimeVolumeMilestone },
-            { no: 3, name: "all_time_trade_count", kind: "message", oneof: "milestone", T: () => AllTimeTradeCountMilestone }
+            { no: 3, name: "all_time_trade_count", kind: "message", oneof: "milestone", T: () => AllTimeTradeCountMilestone },
+            { no: 4, name: "engagement", kind: "message", T: () => FeedEngagement }
         ]);
     }
     create(value?: PartialMessage<FeedMilestone>): FeedMilestone {
@@ -967,6 +1014,9 @@ class FeedMilestone$Type extends MessageType<FeedMilestone> {
                         allTimeTradeCount: AllTimeTradeCountMilestone.internalBinaryRead(reader, reader.uint32(), options, (message.milestone as any).allTimeTradeCount)
                     };
                     break;
+                case /* hypurr.ios.FeedEngagement engagement */ 4:
+                    message.engagement = FeedEngagement.internalBinaryRead(reader, reader.uint32(), options, message.engagement);
+                    break;
                 default:
                     let u = options.readUnknownField;
                     if (u === "throw")
@@ -988,6 +1038,9 @@ class FeedMilestone$Type extends MessageType<FeedMilestone> {
         /* hypurr.ios.AllTimeTradeCountMilestone all_time_trade_count = 3; */
         if (message.milestone.oneofKind === "allTimeTradeCount")
             AllTimeTradeCountMilestone.internalBinaryWrite(message.milestone.allTimeTradeCount, writer.tag(3, WireType.LengthDelimited).fork(), options).join();
+        /* hypurr.ios.FeedEngagement engagement = 4; */
+        if (message.engagement)
+            FeedEngagement.internalBinaryWrite(message.engagement, writer.tag(4, WireType.LengthDelimited).fork(), options).join();
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);

@@ -1,0 +1,84 @@
+syntax = "proto3";
+package hypurr.ios;
+option go_package = "gitlab.com/hypurr/hypurr-grpc/go/hypurr/ios;ios";
+
+import "hypurr/ios/chart_trade.proto";
+import "hypurr/ios/feed_item.proto";
+import "hypurr/ios/user.proto";
+
+// Requires user:read for reads and settings:write for mutations.
+service PostDetailService {
+  rpc PostDetail(PostDetailRequest) returns (PostDetailResponse);
+  rpc PostComments(PostCommentsRequest) returns (PostCommentsPage);
+  rpc AddComment(AddCommentRequest) returns (AddCommentResponse);
+  rpc DeleteComment(DeleteCommentRequest) returns (DeleteCommentResponse);
+  rpc LikeComment(LikeCommentRequest) returns (CommentLikesResponse);
+  rpc UnlikeComment(UnlikeCommentRequest) returns (CommentLikesResponse);
+}
+
+// Every FeedItem kind.
+message PostDetailRequest {
+  string item_id = 1; // FeedItem.item_id.
+}
+
+message PostDetailResponse {
+  FeedItem item = 1;                    // engagement.comment_count is the visible comment total.
+  PostCommentsPage comments = 2;        // The first page.
+  // The item author's trades on the assets shown in the item, oldest first.
+  // Empty for funs and milestone items.
+  repeated ChartTrade chart_trades = 3;
+}
+
+message PostCommentsRequest {
+  string item_id = 1;
+  string page_token = 2; // From PostCommentsPage.next_page_token. Required here.
+}
+
+message PostCommentsPage {
+  repeated PostComment comments = 1; // Newest first. Page size is server-defined.
+  string next_page_token = 2;        // Empty when there are no older comments.
+}
+
+message PostComment {
+  string comment_id = 1; // Stable, unique across items.
+  HfunUser author = 2;
+  string created_at = 3; // RFC3339 UTC.
+  string text = 4;       // Plain text as written, at most 280 grapheme clusters.
+  int32 like_count = 5;
+  bool liked_by_viewer = 6;
+}
+
+message AddCommentRequest {
+  string item_id = 1;
+  string text = 2;              // Trimmed. 1 to 280 grapheme clusters.
+  string client_comment_id = 3; // UUID per draft. A retry with the same id returns the first comment.
+}
+
+message AddCommentResponse {
+  PostComment comment = 1;
+  int32 comment_count = 2; // The item's visible total after the write.
+}
+
+// The item's author may delete any comment on it. Anyone may delete their own comment.
+message DeleteCommentRequest {
+  string comment_id = 1;
+}
+
+message DeleteCommentResponse {
+  string item_id = 1;
+  int32 comment_count = 2; // The item's visible total after the write.
+}
+
+message LikeCommentRequest {
+  string comment_id = 1;
+}
+
+message UnlikeCommentRequest {
+  string comment_id = 1;
+}
+
+message CommentLikesResponse {
+  string comment_id = 1;
+  int32 like_count = 2;
+  bool liked_by_viewer = 3;
+}

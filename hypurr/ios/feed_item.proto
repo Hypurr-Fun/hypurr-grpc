@@ -44,6 +44,7 @@ message FeedPerpOpen {
   string entry_price_decimal = 4;
   // USD notional at open.
   int64 size_cents = 5;
+  FeedEngagement engagement = 6;
 }
 
 message FeedSpotTrade {
@@ -52,6 +53,7 @@ message FeedSpotTrade {
   string price_decimal = 3;
   // USD value of the fill.
   int64 size_cents = 4;
+  FeedEngagement engagement = 5;
 }
 
 message FeedPerpClose {
@@ -65,6 +67,7 @@ message FeedPerpClose {
   // Signed return on margin. A value of 16.8 means +16.8%.
   // Absent when the return is unknown.
   optional double return_percent = 6;
+  FeedEngagement engagement = 7;
 }
 
 message FeedLiquidation {
@@ -78,6 +81,7 @@ message FeedLiquidation {
   // Signed return on margin, normally -100.
   // Absent when the return is unknown.
   optional double return_percent = 6;
+  FeedEngagement engagement = 7;
 }
 
 message FeedMilestone {
@@ -87,6 +91,7 @@ message FeedMilestone {
     AllTimeVolumeMilestone all_time_volume = 2;
     AllTimeTradeCountMilestone all_time_trade_count = 3;
   }
+  FeedEngagement engagement = 4;
 }
 
 message AllTimeProfitMilestone {
@@ -154,7 +159,6 @@ enum FeedMediaKind {
 
 message FeedEngagement {
   int32 like_count = 1;
-  // TODO: always zero until comments exist (#44).
   int32 comment_count = 2;
   bool liked_by_viewer = 3;
   // At most three most recent likers, for the avatar stack.
