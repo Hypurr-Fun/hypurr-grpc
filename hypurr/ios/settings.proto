@@ -43,6 +43,7 @@ message SettingsProfileField {
 message SettingsPreferences {
   SettingsNotifications notifications = 1;
   SettingsFeed feed = 2;
+  SettingsPayments payments = 3;
 }
 message SettingsNotifications {
   bool account_and_security = 1;
@@ -93,6 +94,9 @@ enum SettingsTradeVisibility {
   SETTINGS_TRADE_VISIBILITY_FRIENDS = 2;
   SETTINGS_TRADE_VISIBILITY_ONLY_ME = 3;
 }
+message SettingsPayments {
+  bool accept_payments = 1; // Friends can send the user money. On by default.
+}
 message UpdateSettingsRequest {
   // Required, with at least one scalar field explicitly set in a nested patch.
   SettingsPreferencesPatch preferences = 1;
@@ -103,6 +107,7 @@ message UpdateSettingsRequest {
 message SettingsPreferencesPatch {
   SettingsNotificationsPatch notifications = 1;
   SettingsFeedPatch feed = 2;
+  SettingsPaymentsPatch payments = 3;
 }
 message SettingsNotificationsPatch {
   optional bool account_and_security = 1;
@@ -136,6 +141,9 @@ message SettingsFeedPatch {
   optional SettingsPostingDelay posting_delay = 5;
   optional SettingsTradeVisibility trade_visibility = 6;
   optional bool appear_on_leaderboards = 7;
+}
+message SettingsPaymentsPatch {
+  optional bool accept_payments = 1;
 }
 message UpdateSettingsResponse {
   SettingsPreferences preferences = 1; // Complete authoritative preferences after the update.

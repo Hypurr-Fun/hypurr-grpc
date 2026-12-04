@@ -95,6 +95,10 @@ export interface SettingsPreferences {
      * @generated from protobuf field: hypurr.ios.SettingsFeed feed = 2
      */
     feed?: SettingsFeed;
+    /**
+     * @generated from protobuf field: hypurr.ios.SettingsPayments payments = 3
+     */
+    payments?: SettingsPayments;
 }
 /**
  * @generated from protobuf message hypurr.ios.SettingsNotifications
@@ -217,6 +221,15 @@ export interface SettingsFeed {
     appearOnLeaderboards: boolean;
 }
 /**
+ * @generated from protobuf message hypurr.ios.SettingsPayments
+ */
+export interface SettingsPayments {
+    /**
+     * @generated from protobuf field: bool accept_payments = 1
+     */
+    acceptPayments: boolean; // Friends can send the user money. On by default.
+}
+/**
  * @generated from protobuf message hypurr.ios.UpdateSettingsRequest
  */
 export interface UpdateSettingsRequest {
@@ -243,6 +256,10 @@ export interface SettingsPreferencesPatch {
      * @generated from protobuf field: hypurr.ios.SettingsFeedPatch feed = 2
      */
     feed?: SettingsFeedPatch;
+    /**
+     * @generated from protobuf field: hypurr.ios.SettingsPaymentsPatch payments = 3
+     */
+    payments?: SettingsPaymentsPatch;
 }
 /**
  * @generated from protobuf message hypurr.ios.SettingsNotificationsPatch
@@ -363,6 +380,15 @@ export interface SettingsFeedPatch {
      * @generated from protobuf field: optional bool appear_on_leaderboards = 7
      */
     appearOnLeaderboards?: boolean;
+}
+/**
+ * @generated from protobuf message hypurr.ios.SettingsPaymentsPatch
+ */
+export interface SettingsPaymentsPatch {
+    /**
+     * @generated from protobuf field: optional bool accept_payments = 1
+     */
+    acceptPayments?: boolean;
 }
 /**
  * @generated from protobuf message hypurr.ios.UpdateSettingsResponse
@@ -815,7 +841,8 @@ class SettingsPreferences$Type extends MessageType<SettingsPreferences> {
     constructor() {
         super("hypurr.ios.SettingsPreferences", [
             { no: 1, name: "notifications", kind: "message", T: () => SettingsNotifications },
-            { no: 2, name: "feed", kind: "message", T: () => SettingsFeed }
+            { no: 2, name: "feed", kind: "message", T: () => SettingsFeed },
+            { no: 3, name: "payments", kind: "message", T: () => SettingsPayments }
         ]);
     }
     create(value?: PartialMessage<SettingsPreferences>): SettingsPreferences {
@@ -835,6 +862,9 @@ class SettingsPreferences$Type extends MessageType<SettingsPreferences> {
                 case /* hypurr.ios.SettingsFeed feed */ 2:
                     message.feed = SettingsFeed.internalBinaryRead(reader, reader.uint32(), options, message.feed);
                     break;
+                case /* hypurr.ios.SettingsPayments payments */ 3:
+                    message.payments = SettingsPayments.internalBinaryRead(reader, reader.uint32(), options, message.payments);
+                    break;
                 default:
                     let u = options.readUnknownField;
                     if (u === "throw")
@@ -853,6 +883,9 @@ class SettingsPreferences$Type extends MessageType<SettingsPreferences> {
         /* hypurr.ios.SettingsFeed feed = 2; */
         if (message.feed)
             SettingsFeed.internalBinaryWrite(message.feed, writer.tag(2, WireType.LengthDelimited).fork(), options).join();
+        /* hypurr.ios.SettingsPayments payments = 3; */
+        if (message.payments)
+            SettingsPayments.internalBinaryWrite(message.payments, writer.tag(3, WireType.LengthDelimited).fork(), options).join();
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
@@ -1218,6 +1251,53 @@ class SettingsFeed$Type extends MessageType<SettingsFeed> {
  */
 export const SettingsFeed = new SettingsFeed$Type();
 // @generated message type with reflection information, may provide speed optimized methods
+class SettingsPayments$Type extends MessageType<SettingsPayments> {
+    constructor() {
+        super("hypurr.ios.SettingsPayments", [
+            { no: 1, name: "accept_payments", kind: "scalar", T: 8 /*ScalarType.BOOL*/ }
+        ]);
+    }
+    create(value?: PartialMessage<SettingsPayments>): SettingsPayments {
+        const message = globalThis.Object.create((this.messagePrototype!));
+        message.acceptPayments = false;
+        if (value !== undefined)
+            reflectionMergePartial<SettingsPayments>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: SettingsPayments): SettingsPayments {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* bool accept_payments */ 1:
+                    message.acceptPayments = reader.bool();
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: SettingsPayments, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* bool accept_payments = 1; */
+        if (message.acceptPayments !== false)
+            writer.tag(1, WireType.Varint).bool(message.acceptPayments);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message hypurr.ios.SettingsPayments
+ */
+export const SettingsPayments = new SettingsPayments$Type();
+// @generated message type with reflection information, may provide speed optimized methods
 class UpdateSettingsRequest$Type extends MessageType<UpdateSettingsRequest> {
     constructor() {
         super("hypurr.ios.UpdateSettingsRequest", [
@@ -1268,7 +1348,8 @@ class SettingsPreferencesPatch$Type extends MessageType<SettingsPreferencesPatch
     constructor() {
         super("hypurr.ios.SettingsPreferencesPatch", [
             { no: 1, name: "notifications", kind: "message", T: () => SettingsNotificationsPatch },
-            { no: 2, name: "feed", kind: "message", T: () => SettingsFeedPatch }
+            { no: 2, name: "feed", kind: "message", T: () => SettingsFeedPatch },
+            { no: 3, name: "payments", kind: "message", T: () => SettingsPaymentsPatch }
         ]);
     }
     create(value?: PartialMessage<SettingsPreferencesPatch>): SettingsPreferencesPatch {
@@ -1288,6 +1369,9 @@ class SettingsPreferencesPatch$Type extends MessageType<SettingsPreferencesPatch
                 case /* hypurr.ios.SettingsFeedPatch feed */ 2:
                     message.feed = SettingsFeedPatch.internalBinaryRead(reader, reader.uint32(), options, message.feed);
                     break;
+                case /* hypurr.ios.SettingsPaymentsPatch payments */ 3:
+                    message.payments = SettingsPaymentsPatch.internalBinaryRead(reader, reader.uint32(), options, message.payments);
+                    break;
                 default:
                     let u = options.readUnknownField;
                     if (u === "throw")
@@ -1306,6 +1390,9 @@ class SettingsPreferencesPatch$Type extends MessageType<SettingsPreferencesPatch
         /* hypurr.ios.SettingsFeedPatch feed = 2; */
         if (message.feed)
             SettingsFeedPatch.internalBinaryWrite(message.feed, writer.tag(2, WireType.LengthDelimited).fork(), options).join();
+        /* hypurr.ios.SettingsPaymentsPatch payments = 3; */
+        if (message.payments)
+            SettingsPaymentsPatch.internalBinaryWrite(message.payments, writer.tag(3, WireType.LengthDelimited).fork(), options).join();
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
@@ -1647,6 +1734,52 @@ class SettingsFeedPatch$Type extends MessageType<SettingsFeedPatch> {
  * @generated MessageType for protobuf message hypurr.ios.SettingsFeedPatch
  */
 export const SettingsFeedPatch = new SettingsFeedPatch$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class SettingsPaymentsPatch$Type extends MessageType<SettingsPaymentsPatch> {
+    constructor() {
+        super("hypurr.ios.SettingsPaymentsPatch", [
+            { no: 1, name: "accept_payments", kind: "scalar", opt: true, T: 8 /*ScalarType.BOOL*/ }
+        ]);
+    }
+    create(value?: PartialMessage<SettingsPaymentsPatch>): SettingsPaymentsPatch {
+        const message = globalThis.Object.create((this.messagePrototype!));
+        if (value !== undefined)
+            reflectionMergePartial<SettingsPaymentsPatch>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: SettingsPaymentsPatch): SettingsPaymentsPatch {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* optional bool accept_payments */ 1:
+                    message.acceptPayments = reader.bool();
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: SettingsPaymentsPatch, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* optional bool accept_payments = 1; */
+        if (message.acceptPayments !== undefined)
+            writer.tag(1, WireType.Varint).bool(message.acceptPayments);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message hypurr.ios.SettingsPaymentsPatch
+ */
+export const SettingsPaymentsPatch = new SettingsPaymentsPatch$Type();
 // @generated message type with reflection information, may provide speed optimized methods
 class UpdateSettingsResponse$Type extends MessageType<UpdateSettingsResponse> {
     constructor() {

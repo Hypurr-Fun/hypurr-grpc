@@ -4,6 +4,7 @@ option go_package = "gitlab.com/hypurr/hypurr-grpc/go/hypurr/ios;ios";
 
 import "hypurr/ios/activity_item.proto";
 import "hypurr/ios/candle.proto";
+import "hypurr/ios/chart_trade.proto";
 import "hypurr/ios/instrument.proto";
 import "hypurr/ios/period.proto";
 import "hypurr/ios/wallet.proto";
@@ -35,6 +36,8 @@ message AssetDetailResponse {
   AssetDetailAbout about = 7;
   // The user's open orders on the selected market, in OpenOrders order.
   repeated OpenOrder open_orders = 8;
+  // The user's trades on all markets of the asset; oldest first.
+  repeated ChartTrade chart_trades = 9;
 }
 
 message MarketStats {

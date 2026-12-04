@@ -15,6 +15,7 @@ import { PositionDirection } from "./instrument";
 import { TradeSide } from "./instrument";
 import { Market } from "./instrument";
 import { WalletReference } from "./wallet";
+import { ChartTrade } from "./chart_trade";
 import { ActivityItem } from "./activity_item";
 import { Candles } from "./candle";
 import { MarketQuote } from "./instrument";
@@ -86,6 +87,12 @@ export interface AssetDetailResponse {
      * @generated from protobuf field: repeated hypurr.ios.OpenOrder open_orders = 8
      */
     openOrders: OpenOrder[];
+    /**
+     * The user's trades on all markets of the asset; oldest first.
+     *
+     * @generated from protobuf field: repeated hypurr.ios.ChartTrade chart_trades = 9
+     */
+    chartTrades: ChartTrade[];
 }
 /**
  * @generated from protobuf message hypurr.ios.MarketStats
@@ -635,7 +642,8 @@ class AssetDetailResponse$Type extends MessageType<AssetDetailResponse> {
             { no: 5, name: "stats", kind: "message", T: () => MarketStats },
             { no: 6, name: "recent_activity", kind: "message", repeat: 2 /*RepeatType.UNPACKED*/, T: () => ActivityItem },
             { no: 7, name: "about", kind: "message", T: () => AssetDetailAbout },
-            { no: 8, name: "open_orders", kind: "message", repeat: 2 /*RepeatType.UNPACKED*/, T: () => OpenOrder }
+            { no: 8, name: "open_orders", kind: "message", repeat: 2 /*RepeatType.UNPACKED*/, T: () => OpenOrder },
+            { no: 9, name: "chart_trades", kind: "message", repeat: 2 /*RepeatType.UNPACKED*/, T: () => ChartTrade }
         ]);
     }
     create(value?: PartialMessage<AssetDetailResponse>): AssetDetailResponse {
@@ -644,6 +652,7 @@ class AssetDetailResponse$Type extends MessageType<AssetDetailResponse> {
         message.selectedMarketId = 0;
         message.recentActivity = [];
         message.openOrders = [];
+        message.chartTrades = [];
         if (value !== undefined)
             reflectionMergePartial<AssetDetailResponse>(this, message, value);
         return message;
@@ -676,6 +685,9 @@ class AssetDetailResponse$Type extends MessageType<AssetDetailResponse> {
                     break;
                 case /* repeated hypurr.ios.OpenOrder open_orders */ 8:
                     message.openOrders.push(OpenOrder.internalBinaryRead(reader, reader.uint32(), options));
+                    break;
+                case /* repeated hypurr.ios.ChartTrade chart_trades */ 9:
+                    message.chartTrades.push(ChartTrade.internalBinaryRead(reader, reader.uint32(), options));
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -713,6 +725,9 @@ class AssetDetailResponse$Type extends MessageType<AssetDetailResponse> {
         /* repeated hypurr.ios.OpenOrder open_orders = 8; */
         for (let i = 0; i < message.openOrders.length; i++)
             OpenOrder.internalBinaryWrite(message.openOrders[i], writer.tag(8, WireType.LengthDelimited).fork(), options).join();
+        /* repeated hypurr.ios.ChartTrade chart_trades = 9; */
+        for (let i = 0; i < message.chartTrades.length; i++)
+            ChartTrade.internalBinaryWrite(message.chartTrades[i], writer.tag(9, WireType.LengthDelimited).fork(), options).join();
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
